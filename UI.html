@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Static BPM Intensity Boxes (One Row, Centered)</title>
+  <style>
+    /* Basic Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f4f4f4;
+      font-family: sans-serif; /* Minimal style, optional */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-top: 150px;
+      font-size: 2rem;
+      text-align: center;
+    }
+
+    /* Container that holds the 5 boxes in a single row */
+    .intensity-container {
+      display: flex;
+      flex-wrap: nowrap;     /* Prevents wrapping onto a new line */
+      gap: 20px;            /* Space between boxes */
+      justify-content: center; /* Center them horizontally */
+      margin-bottom: 40px;
+      /* Optional: limit total width if you like */
+      max-width: 1000px;
+      /* margin: 0 auto;  (can be used to center container if it had a fixed width) */
+    }
+
+    /* Style for each box */
+    .intensity-box {
+      margin-top: 35px;
+      width: 180px;         /* Fixed width so all boxes are uniform */
+      border-radius: 6px;
+      padding: 30px;
+      text-align: center;
+      color: #333;
+    }
+
+    /* The icon image inside the box */
+    .intensity-box img {
+      display: block;    
+      max-width: 64px;   
+      height: auto;      
+      margin: 0 auto 8px; 
+    }
+
+    /* Text styles within each box */
+    .intensity-name {
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .bpm-range {
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    /* Color-coded backgrounds */
+    .rest {
+      background-color: #b3e5fc; /* Light blue */
+    }
+    .light {
+      background-color: #b2dfdb; /* Teal-ish */
+    }
+    .moderate {
+      background-color: #ffe082; /* Light orange */
+    }
+    .high {
+      background-color: #ffab91; /* Salmon */
+    }
+    .max {
+      background-color: #ff8a80; /* Vibrant red */
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Pick Your Intensity!</h1>
+
+  <div class="intensity-container">
+    <!-- REST -->
+    <div class="intensity-box rest">
+      <div class="intensity-name">Rest</div>
+      <img src="Rest.png" alt="Rest Icon" />
+      <div class="bpm-range">100-120 BPM</div>
+    </div>
+
+    <!-- LIGHT -->
+    <div class="intensity-box light">
+      <div class="intensity-name">Light</div>
+      <img src="Light.png" alt="Light Icon" />
+      <div class="bpm-range">120-140 BPM</div>
+    </div>
+
+    <!-- MODERATE -->
+    <div class="intensity-box moderate">
+      <div class="intensity-name">Moderate</div>
+      <img src="Moderate.png" alt="Moderate Icon" />
+      <div class="bpm-range">140-160 BPM</div>
+    </div>
+
+    <!-- HIGH -->
+    <div class="intensity-box high">
+      <div class="intensity-name">High</div>
+      <img src="High.png" alt="High Icon" />
+      <div class="bpm-range">160-180 BPM</div>
+    </div>
+
+    <!-- MAX -->
+    <div class="intensity-box max">
+      <div class="intensity-name">Max</div>
+      <img src="Max.png" alt="Max Icon" />
+      <div class="bpm-range">180-200+ BPM</div>
+    </div>
+  </div>
+
+</body>
+</html>
