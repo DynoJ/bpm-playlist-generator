@@ -1,0 +1,20 @@
+from flask import Blueprint, render_template
+
+main = Blueprint('main', __name__)
+
+@main.route('/')
+def home():
+    intensities = [
+        {"name": "Rest", "image": "Rest.png", "bpm_range": "100-120 BPM", "class": "rest"},
+        {"name": "Light", "image": "Light.png", "bpm_range": "120-140 BPM", "class": "light"},
+        {"name": "Moderate", "image": "Moderate.png", "bpm_range": "140-160 BPM", "class": "moderate"},
+        {"name": "High", "image": "High.png", "bpm_range": "160-180 BPM", "class": "high"},
+        {"name": "Max", "image": "Max.png", "bpm_range": "180-200+ BPM", "class": "max"},
+    ]
+    return render_template('home.html', intensities=intensities)
+
+@main.route('/intensity/<intensity>')
+def intensity(intensity):
+    # Handle the logic based on the intensity selection.
+    # For now, just render a template or redirect.
+    return f"You selected: {intensity.capitalize()}"

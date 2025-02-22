@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1>Pick Your Intensity!</h1>
+
+<div class="intensity-container">
+    {% for intensity in intensities %}
+    <div class="intensity-box {{ intensity.class }}">
+        <div class="intensity-name">{{ intensity.name }}</div>
+        <a href="{{ url_for('main.intensity', intensity=intensity.class) }}" class="intensity-button">
+            <img src="{{ url_for('static', filename='images/' + intensity.image) }}" alt="{{ intensity.name }} Icon" />
+            <div class="bpm-range">{{ intensity.bpm_range }}</div>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
