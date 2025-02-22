@@ -1,0 +1,79 @@
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    background-color: #f4f4f4;
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100vh;
+    padding: 20px;
+}
+h1 {
+    text-align: center;
+    font-size: 28px;
+    width: 100%;
+    margin-top: 130px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+}
+/* Container that holds the 5 boxes in a single row */
+.intensity-container {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 40px;
+    max-width: 1000px;
+}
+/* Style for each box */
+.intensity-box {
+    margin-top: 35px;
+    width: 180px;
+    border-radius: 6px;
+    padding: 30px;
+    text-align: center;
+    color: #333;
+}
+/* The icon image inside the box */
+.intensity-box img {
+    display: block;    
+    max-width: 64px;   
+    height: auto;      
+    margin: 0 auto 8px; 
+}
+/* Text styles within each box */
+.intensity-name {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+.intensity-button {
+    text-decoration: none;
+}
+.bpm-range {
+    font-size: 0.9rem;
+    color: #555;
+}
+/* Color-coded backgrounds */
+.rest {
+    background-color: #b3e5fc;
+}
+.light {
+    background-color: #b2dfdb;
+}
+.moderate {
+    background-color: #ffe082;
+}
+.high {
+    background-color: #ffab91;
+}
+.max {
+    background-color: #ff8a80;
+}
