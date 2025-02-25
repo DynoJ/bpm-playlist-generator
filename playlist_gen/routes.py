@@ -11,7 +11,7 @@ def home():
         {"name": "High", "image": "High.png", "bpm_range": "160-180 BPM", "class": "high"},
         {"name": "Max", "image": "Max.png", "bpm_range": "180-200+ BPM", "class": "max"},
     ]
-    return render_template('home.html', intensities=intensities)
+    return render_template('intensity.html', intensities=intensities)
 
 @main.route('/intensity/<intensity>')
 def intensity(intensity):
