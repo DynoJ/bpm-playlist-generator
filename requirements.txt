@@ -1,2 +1,7 @@
-flask 25.5.1
-pip 22.0.3
+flask==2.2.3
+flask-wtf==1.1.1
+flask-login==0.6.2
+flask-mail==0.9.1
+firebase-admin==6.2.0
+bcrypt==4.0.1
+email-validator==2.0.0.post2
