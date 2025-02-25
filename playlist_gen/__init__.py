@@ -1,5 +1,6 @@
 # playlist_gen/__init__.py
 from flask import Flask
+from playlist_gen.SignUp.signUp_route import signUp_bp
 
 def create_app():
     """Factory function that creates and returns the Flask app."""
@@ -11,7 +12,7 @@ def create_app():
     from playlist_gen import routes
     # If routes uses a Blueprint (main), register it:
     app.register_blueprint(routes.main)  
-
-    # If you don’t use a blueprint, you can skip the registration
+    app.register_blueprint(signUp_bp, url_prefix="/auth")
+    
 
     return app

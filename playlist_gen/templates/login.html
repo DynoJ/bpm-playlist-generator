@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+
+<div class="auth-container">
+    <h1>Log In</h1>
+    <form action="{{ url_for('signUp.login') }}" method="POST">
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit" class="btn">Log In</button>
+    </form>
+    
+    <p>Don’t have an account? <a href="{{ url_for('signUp.signup') }}">Sign Up</a></p>
+</div>
+{% endblock %}

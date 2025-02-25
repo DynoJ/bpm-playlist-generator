@@ -9,7 +9,7 @@ body {
     text-align: center;
     color: #222;
 }
-.signup-container {
+.auth-container {
     background: rgba(255, 255, 255, 0.9);
     padding: 30px;
     border-radius: 10px;
@@ -17,11 +17,11 @@ body {
     width: 350px;
     text-align: center;
 }
-.signup-container h1 {
+.auth-container h1 {
     font-weight: 600;
     font-size: 2rem;
 }
-.signup-container p {
+.auth-container p {
     font-weight: 300;
     font-size: 1rem;
 }
