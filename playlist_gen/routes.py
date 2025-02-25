@@ -4,6 +4,11 @@ main = Blueprint('main', __name__)
 
 @main.route('/')
 def home():
+    return render_template('launch.html')
+
+'''
+@main.route('/')
+def home():
     intensities = [
         {"name": "Rest", "image": "Rest.png", "bpm_range": "100-120 BPM", "class": "rest"},
         {"name": "Light", "image": "Light.png", "bpm_range": "120-140 BPM", "class": "light"},
@@ -18,3 +23,4 @@ def intensity(intensity):
     # Handle the logic based on the intensity selection.
     # For now, just render a template or redirect.
     return f"You selected: {intensity.capitalize()}"
+'''
