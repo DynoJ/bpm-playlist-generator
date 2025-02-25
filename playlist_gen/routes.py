@@ -14,7 +14,7 @@ def home():
     uid = session.get("uid")
     if not uid:
         return redirect(url_for("main.launch"))
-    return "Welcome to Home!"
+    return render_template("intensity.html")
 
 
 
