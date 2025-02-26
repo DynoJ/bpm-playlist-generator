@@ -6,7 +6,7 @@ main = Blueprint("main", __name__)
 def launch():
     uid = session.get("uid")
     if uid:
-        return redirect(url_for("intensity.html"))  # or some other route
+        return redirect(url_for("intensity.html"))
     return render_template("launch.html")
 
 @main.route("/home", methods=["GET"])
