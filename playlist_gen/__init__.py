@@ -30,11 +30,10 @@ def create_app():
 
     class User(UserMixin):
         """User model for Flask-Login"""
-        def __init__(self, user_id, username, email, is_verified):
+        def __init__(self, user_id, username, email):
             self.id = user_id
             self.username = username
             self.email = email
-            self.is_verified = is_verified
 
         @staticmethod
         def get(user_id):
@@ -47,7 +46,6 @@ def create_app():
                     user_id=user_id,
                     username=user_data.get("username"),
                     email=user_data.get("email"),
-                    is_verified=user_data.get("is_verified", False)
                 )
             return None
 

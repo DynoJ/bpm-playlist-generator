@@ -20,12 +20,6 @@ def home():
     return render_template("intensity.html")  
 
 
-
-
-
-
-
-
 #   intensity.html(Implementing later)
 '''
 @main.route('/intensity')
