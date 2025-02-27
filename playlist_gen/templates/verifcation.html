@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Verification Required</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/verification.css') }}">
+</head>
+<body>
+    <div class="overlay">
+        <div class="container">
+            <h1>Email Verification Required</h1>
+            <p>A verification link has been sent to:</p>
+            <p class="email"><strong>{{ email }}</strong></p>
+            <p>Please check your inbox and click the link to activate your account.</p>
+
+            <form action="{{ url_for('users.resend_verification') }}" method="post" class="resend-form">
+                <button type="submit" class="btn">Resend Verification Email</button>
+            </form>
+
+            <div class="logout-section">
+                <p>Not your email? <a href="{{ url_for('users.logout') }}" class="logout-link">Log out</a> and try again.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

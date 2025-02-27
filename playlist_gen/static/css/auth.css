@@ -38,6 +38,7 @@ input {
 }
 .btn {
     background-color: #ff7e5f;
+    width: 100%;
     color: white;
     padding: 12px;
     border: none;

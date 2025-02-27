@@ -1,27 +1,48 @@
-{% extends "layout.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body>
+    <div class="overlay">
+        <div class="auth-container">
+            <h2>Create an Account</h2>
 
-{% block content %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
-<div class="auth-container">
-    <h1>Create an Account</h1>
-    <p>Sign up to generate BPM-based playlists and save them to your Spotify account.</p>
-    
-    <!-- 
-      - Adjust the endpoint: 
-      - If your sign-up route is @signUp_bp.route("/signup") and the function is def signup():
-      - Then 'signUp.signup' is the correct endpoint. 
-    -->
-    <form action="{{ url_for('signUp.signup') }}" method="POST">
-        <input type="text" name="username" placeholder="Username" required>
-        <input type="email" name="email" placeholder="Email" required>
-        <input type="password" name="password" placeholder="Password" required>
-        <button type="submit" class="btn">Sign Up</button>
-    </form>
-    
-    <!-- 
-      - If your login route is @signUp_bp.route("/login") with def login():
-      - Then 'signUp.login' is the correct endpoint.
-    -->
-    <p>Already have an account? <a href="{{ url_for('signUp.login') }}">Log in</a></p>
-</div>
-{% endblock %}
+            {% with messages = get_flashed_messages(with_categories=True) %}
+              {% if messages %}
+                {% for category, message in messages %}
+                  <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('users.register') }}">
+                {{ form.hidden_tag() }}
+                
+                <label for="username">{{ form.username.label }}</label>
+                {{ form.username(size=32, placeholder="Enter username", class="input-field") }}
+                {% for error in form.username.errors %}<div class="flash">{{ error }}</div>{% endfor %}
+
+                <label for="email">{{ form.email.label }}</label>
+                {{ form.email(size=32, placeholder="Enter email", class="input-field") }}
+                {% for error in form.email.errors %}<div class="flash">{{ error }}</div>{% endfor %}
+
+                <label for="password">{{ form.password.label }}</label>
+                {{ form.password(size=32, placeholder="Enter password", class="input-field") }}
+                {% for error in form.password.errors %}<div class="flash">{{ error }}</div>{% endfor %}
+
+                <label for="confirm_password">{{ form.confirm_password.label }}</label>
+                {{ form.confirm_password(size=32, placeholder="Retype password", class="input-field") }}
+                {% for error in form.confirm_password.errors %}<div class="flash">{{ error }}</div>{% endfor %}
+                
+                <div class="button-container">{{ form.submit(class_="btn") }}</div>
+            </form>
+
+            <p>Already have an account? <a href="{{ url_for('users.login') }}">Log In</a></p>
+        </div>
+    </div>
+</body>
+</html>

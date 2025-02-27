@@ -1,22 +1,23 @@
+# playlist_gen/routes.py
 from flask import Blueprint, render_template, session, redirect, url_for
 
 main = Blueprint("main", __name__)
 
 @main.route("/", methods=["GET"])
 def launch():
+    """Landing page. Redirects logged-in users to home."""
     uid = session.get("uid")
     if uid:
-        return redirect(url_for("intensity.html"))
+        return redirect(url_for("main.home"))
     return render_template("launch.html")
 
 @main.route("/home", methods=["GET"])
 def home():
+    """Main app page after login."""
     uid = session.get("uid")
     if not uid:
         return redirect(url_for("main.launch"))
-    return render_template("intensity.html")
-
-
+    return render_template("intensity.html")  
 
 
 

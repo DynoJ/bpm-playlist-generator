@@ -1,0 +1,46 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    text-align: center;
+    padding: 40px;
+}
+.overlay {
+    max-width: 500px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+h1 {
+    color: #333;
+}
+.email {
+    font-size: 1.2em;
+    color: #555;
+}
+.btn {
+    display: inline-block;
+    background: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+.btn:hover {
+    background: #0056b3;
+}
+.logout-section {
+    margin-top: 20px;
+}
+.logout-link {
+    color: #d9534f;
+    text-decoration: none;
+    font-weight: bold;
+}
+.logout-link:hover {
+    text-decoration: underline;
+}
