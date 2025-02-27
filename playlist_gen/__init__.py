@@ -1,5 +1,6 @@
 # playlist_gen/__init__.py
 import firebase_admin
+from dotenv import load_dotenv
 from firebase_admin import credentials, firestore, storage, auth
 from flask import Flask
 from flask_login import LoginManager, UserMixin
