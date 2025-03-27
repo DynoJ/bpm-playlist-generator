@@ -4,76 +4,108 @@
     padding: 0;
     box-sizing: border-box;
 }
+
 body {
-    background-color: #f4f4f4;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     font-family: sans-serif;
+    background-color: #f4f4f4;
+}
+
+main {
+    flex: 1;                     
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
-    height: 100vh;
-    padding: 20px;
+    justify-content: center;
 }
+
 h1 {
     text-align: center;
     font-size: 28px;
     width: 100%;
-    margin-top: 130px;
+    margin-top: 40px;
     margin-bottom: 20px;
     display: flex;
     justify-content: center;
 }
-/* Container that holds the 5 boxes in a single row */
+
+/* Container for overall layout */
 .intensity-container {
     display: flex;
-    flex-wrap: nowrap;
-    gap: 20px;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
     margin-bottom: 40px;
     max-width: 1000px;
 }
-/* Style for each box */
-.intensity-box {
+
+/* Grid for intensity buttons */
+.intensity-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Style for each intensity button (updated from .intensity-box) */
+.intensity-button {
     margin-top: 35px;
     width: 180px;
+    border: none;
     border-radius: 6px;
     padding: 30px;
     text-align: center;
     color: #333;
+    background-color: #eee;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
 }
-/* The icon image inside the box */
-.intensity-box img {
-    display: block;    
-    max-width: 64px;   
-    height: auto;      
-    margin: 0 auto 8px; 
+
+/* The icon image inside the button */
+.intensity-button img {
+    display: block;
+    max-width: 64px;
+    height: auto;
+    margin: 0 auto 8px;
 }
-/* Text styles within each box */
-.intensity-name {
+
+/* Text styles inside the button */
+.intensity-button span {
     font-weight: bold;
     margin-bottom: 10px;
+    display: block;
 }
-.intensity-button {
-    text-decoration: none;
-}
-.bpm-range {
+
+.intensity-button small {
     font-size: 0.9rem;
     color: #555;
 }
-/* Color-coded backgrounds */
+
+/* Color-coded backgrounds for each intensity type */
 .rest {
     background-color: #b3e5fc;
 }
+
 .light {
     background-color: #b2dfdb;
 }
+
 .moderate {
     background-color: #ffe082;
 }
+
 .high {
     background-color: #ffab91;
 }
+
 .max {
     background-color: #ff8a80;
+}
+
+/* Optional: Hover effect */
+.intensity-button:hover {
+    background-color: #e0e0e0;
 }

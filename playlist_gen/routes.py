@@ -13,11 +13,19 @@ def launch():
 
 @main.route("/home", methods=["GET"])
 def home():
-    """Main app page after login."""
     uid = session.get("uid")
     if not uid:
         return redirect(url_for("main.launch"))
-    return render_template("intensity.html")  
+    
+    intensities = [
+        {"name": "Rest", "image": "Rest.png", "bpm_range": "100-120 BPM", "class": "rest"},
+        {"name": "Light", "image": "Light.png", "bpm_range": "120-140 BPM", "class": "light"},
+        {"name": "Moderate", "image": "Moderate.png", "bpm_range": "140-160 BPM", "class": "moderate"},
+        {"name": "High", "image": "High.png", "bpm_range": "160-180 BPM", "class": "high"},
+        {"name": "Max", "image": "Max.png", "bpm_range": "180-200 BPM", "class": "max"},
+    ]
+
+    return render_template("intensity.html", intensities=intensities)
 
 
 #   intensity.html(Implementing later)
