@@ -1,0 +1,54 @@
+/* Position the profile menu in the top-right corner */
+.profile-menu {
+    position: fixed; /* or absolute, depending on your layout */
+    top: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+/* The profile button styling */
+.profile-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.profile-button img {
+    width: 40px; /* Adjust as needed */
+    height: 40px;
+    border-radius: 50%; /* Makes it circular if it's a square image */
+}
+
+/* The dropdown container */
+.profile-dropdown {
+    position: absolute;
+    top: 50px;  /* Just below the button */
+    right: 0;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    min-width: 120px;
+}
+
+/* Hide the dropdown by default */
+.hidden {
+    display: none;
+}
+
+/* Dropdown links */
+.profile-dropdown a {
+    text-decoration: none;
+    color: #333;
+    padding: 8px 12px;
+    transition: background 0.2s ease;
+}
+
+.profile-dropdown a:hover {
+    background: #f2f2f2;
+}
