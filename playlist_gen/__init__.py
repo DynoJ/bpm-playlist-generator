@@ -20,22 +20,19 @@ def create_app():
     db = firestore.client()
     bucket = storage.bucket()
 
-    # Optionally keep Flask-Login if you want a @login_required approach
-    # for certain routes. But we’re no longer using email/password auth.
+    # Initialize Flask-Login if needed
     login_manager = LoginManager()
     login_manager.init_app(app)
-    login_manager.login_view = "spotify.login"  # We'll redirect to Spotify's login if user not authenticated
+    login_manager.login_view = "spotify.login"  # Redirect to Spotify's login if user not authenticated
 
-    # Define a minimal user model for Flask-Login
+    # Minimal user model for Flask-Login keyed by Spotify ID
     class User(UserMixin):
-        """User model for Flask-Login, keyed by Spotify ID in Firestore."""
         def __init__(self, user_id, display_name=None):
-            self.id = user_id        # required by Flask-Login
+            self.id = user_id  # Required by Flask-Login
             self.display_name = display_name
         
         @staticmethod
         def get(user_id):
-            """Fetch user from Firestore by Spotify ID."""
             doc_ref = db.collection("users").document(user_id).get()
             if doc_ref.exists:
                 user_data = doc_ref.to_dict()
@@ -47,15 +44,18 @@ def create_app():
 
     @login_manager.user_loader
     def load_user(user_id):
-        """Given an ID (Spotify ID), return a User object."""
         return User.get(user_id)
 
-    # Register your 'main' blueprint (home, intensity, etc.)
+    # Register your main blueprint (home, intensity, etc.)
     from playlist_gen.routes import main
     app.register_blueprint(main)
 
-    # 2. Register the new Spotify blueprint
+    # Register the Spotify blueprint
     from playlist_gen.Spotify.spotify_route import spotify_bp
     app.register_blueprint(spotify_bp, url_prefix="/spotify")
+
+    # Optionally disable the old email/password auth endpoints:
+    # from playlist_gen.Users.users_route import users_blueprint
+    # app.register_blueprint(users_blueprint, url_prefix="/users")
 
     return app
