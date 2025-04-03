@@ -7,11 +7,6 @@
     <h1>Welcome to BPM-Playlists</h1>
     <p>Generate custom playlists based on your preferred BPM range and automatically save them to your Spotify account.</p>
     
-    <!-- 
-      - If your blueprint 'signUp' is registered with url_prefix='/auth'
-      - And the route is '/signup'
-      - Then 'url_for('signUp.signup')' = /auth/signup
-    -->
-    <a href="{{ url_for('users.register') }}" class="launch-btn">Sign Up</a>
+<a href="{{ url_for('spotify.login') }}" class="launch-btn">Log in with Spotify</a>
 </div>
 {% endblock %}
