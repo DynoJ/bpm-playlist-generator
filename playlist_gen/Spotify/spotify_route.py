@@ -97,14 +97,6 @@ def callback():
         # "refresh_token": refresh_token,
     }, merge=True)
 
-    # Now log them in via Flask-Login
-    from playlist_gen.__init__ import create_app
-    app = create_app()
-    with app.app_context():
-        from playlist_gen.__init__ import User
-        user_obj = User.get(spotify_user_id)
-        if user_obj:
-            login_user(user_obj)
 
     # Redirect to your "home" or intensity page
     return redirect(url_for("main.home"))
