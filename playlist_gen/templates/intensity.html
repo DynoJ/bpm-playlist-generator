@@ -35,11 +35,11 @@
    }
 </script>
 <script>
-   function toggleProfileDropdown() {
-       const dropdown = document.getElementById('profile-dropdown');
-       dropdown.classList.toggle('hidden');
-   }
-
+   function toggleProfileDropdown(event) {
+    event.stopPropagation(); // Prevents event from bubbling up
+    const dropdown = document.getElementById('profile-dropdown');
+    dropdown.classList.toggle('hidden');
+}
 
    // Optional: Close dropdown if user clicks outside of it
    window.addEventListener('click', function(e) {

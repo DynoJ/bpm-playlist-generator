@@ -148,30 +148,15 @@
     border-radius: 5px;
     overflow: hidden;
     min-width: 150px;
-    display: none; /* Hidden by default */
- }
- 
- 
- /* Show dropdown when not hidden */
- .profile-dropdown.hidden {
+    display: none; /* Initially hidden */
+}
+
+/* Ensure dropdown appears when toggled */
+.profile-dropdown.hidden {
     display: none;
- }
- 
- 
- .profile-dropdown a {
+}
+
+/* Ensure dropdown is visible when toggled */
+.profile-dropdown:not(.hidden) {
     display: block;
-    padding: 10px;
-    color: black;
-    text-decoration: none;
-    transition: background 0.3s;
- }
- 
- 
- .profile-dropdown a:hover {
-    background: #f1f1f1;
- }
- 
- 
- 
- 
- 
+}
