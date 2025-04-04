@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 from flask import Blueprint, session, redirect, request, url_for
 from flask_login import login_user
 from firebase_admin import firestore
-
+import json
 spotify_bp = Blueprint("spotify", __name__)
 db = firestore.client()
 
