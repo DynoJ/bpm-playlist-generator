@@ -1,0 +1,72 @@
+{% extends "layout.html" %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/intensity.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}">
+
+<div class="settings-container">
+  <!-- Profile Menu placed inside the container -->
+  <div class="profile-menu">
+    <button class="profile-button" onclick="toggleProfileDropdown()">
+      <img src="{{ url_for('static', filename='images/stock.png') }}" alt="Profile" />
+    </button>
+    <div id="profile-dropdown" class="profile-dropdown hidden">
+      <button onclick="window.location.href='/settings'">Settings</button>
+      <button onclick="window.location.href='/logout'">Logout</button>
+    </div>
+  </div>
+
+  <h1 class="settings-title">Settings</h1>
+  
+  <div class="account-details">
+    <h2>Account Details</h2>
+    <div class="accountID">
+      <strong>Spotify User ID:</strong>
+      <span>{{ session.spotify_user_id }}</span>
+    </div>
+    <div class="accountNAME">
+      <strong>Display Name:</strong>
+      <span>{{ session.get('display_name', 'Not available') }}</span>
+    </div>
+  </div>
+  
+  <div class="preferences-form">
+    <form action="{{ url_for('main.update_preferences') }}" method="post">
+        <div class="form-group">
+            <label for="age">Age</label>
+            {% if user_data.age is defined and user_data.age %}
+              <input type="number" id="age" name="age" value="{{ user_data.age }}" readonly max="75">
+              <small class="info-text">Your age is set and cannot be changed.</small>
+            {% else %}
+              <input type="number" id="age" name="age" placeholder="Enter your age" required max="75">
+            {% endif %}
+          </div>
+          
+          <div class="form-group">
+            <label for="duration">Playlist Duration (minutes)</label>
+            <input type="number" id="duration" name="duration"
+                   value="{{ user_data.duration if user_data.duration is defined else '' }}"
+                   placeholder="e.g., 30" required max="120">
+          </div>
+  
+      <button type="submit" class="save-btn">Save Preferences</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Toggle the profile dropdown menu
+  function toggleProfileDropdown() {
+    var dropdown = document.getElementById("profile-dropdown");
+    dropdown.classList.toggle("hidden");
+  }
+
+  // Optional: Close dropdown if user clicks outside of it
+  window.addEventListener('click', function(e) {
+    const button = document.querySelector('.profile-button');
+    const dropdown = document.getElementById('profile-dropdown');
+    if (!button.contains(e.target) && !dropdown.contains(e.target)) {
+      dropdown.classList.add('hidden');
+    }
+  });
+</script>
+{% endblock %}

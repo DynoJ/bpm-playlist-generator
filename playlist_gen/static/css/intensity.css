@@ -114,11 +114,10 @@
     position: absolute;
     top: 15px;
     right: 20px;
- }
- 
- 
- /* Profile button */
- .profile-button {
+  }
+  
+  /* Profile button */
+  .profile-button {
     background: none;
     border: none;
     cursor: pointer;
@@ -126,20 +125,18 @@
     display: flex;
     align-items: center;
     justify-content: center;
- }
- 
- 
- /* Profile image inside the button */
- .profile-button img {
-    width: 40px;  /* Adjust size as needed */
+  }
+  
+  /* Profile image inside the button */
+  .profile-button img {
+    width: 40px;
     height: 40px;
-    border-radius: 50%; /* Makes it circular if desired */
+    border-radius: 50%; 
     object-fit: cover;
- }
- 
- 
- /* Dropdown menu */
- .profile-dropdown {
+  }
+  
+  /* Dropdown menu container */
+  .profile-dropdown {
     position: absolute;
     top: 50px;
     right: 0;
@@ -149,14 +146,34 @@
     overflow: hidden;
     min-width: 150px;
     display: none; /* Initially hidden */
-}
-
-/* Ensure dropdown appears when toggled */
-.profile-dropdown.hidden {
+  }
+  
+  /* Hide dropdown by default */
+  .profile-dropdown.hidden {
     display: none;
-}
-
-/* Ensure dropdown is visible when toggled */
-.profile-dropdown:not(.hidden) {
+  }
+  
+  /* When visible, stack items vertically */
+  .profile-dropdown:not(.hidden) {
+    display: flex;
+    flex-direction: column; /* Stack in a column */
+    gap: 0; /* Adjust spacing between buttons if you want */
+  }
+  
+  /* Dropdown buttons in a column */
+  .profile-dropdown button {
     display: block;
-}
+    width: 100%;
+    text-align: left;
+    padding: 0.75rem 1rem;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 1rem;
+    outline: none;
+  }
+  
+  /* Hover effect for dropdown buttons */
+  .profile-dropdown button:hover {
+    background-color: #f0f0f0;
+  }

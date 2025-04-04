@@ -28,7 +28,8 @@ def login():
         "response_type": "code",
         "redirect_uri": REDIRECT_URI,
         "scope": scope,
-        "state": state
+        "state": state,
+        "show_dialog": "true"  # Forces the Spotify login prompt even if the user is already logged in
     }
 
     url = "https://accounts.spotify.com/authorize?" + urllib.parse.urlencode(params)
@@ -83,20 +84,24 @@ def callback():
     spotify_user_id = profile_data["id"]
     display_name = profile_data.get("display_name", "NoName")
 
-    # Store tokens in session (or just store them in Firestore)
+    # Store tokens and user ID in session
     session["spotify_access_token"] = access_token
     session["spotify_refresh_token"] = refresh_token
     session["spotify_user_id"] = spotify_user_id
 
-    # Save or update user in Firestore (if you want to store more fields, do that here)
+    # Save or update user in Firestore
     user_doc_ref = db.collection("users").document(spotify_user_id)
     user_doc_ref.set({
         "display_name": display_name,
-        # store tokens if you want, or keep them just in session
-        # "access_token": access_token,
-        # "refresh_token": refresh_token,
     }, merge=True)
 
-
-    # Redirect to your "home" or intensity page
+    # Redirect to the home (intensity) page
     return redirect(url_for("main.home"))
+
+logout_bp = Blueprint("logout_bp", __name__)
+
+@logout_bp.route("/logout")
+def logout():
+    """Logs the user out by clearing the Spotify session info."""
+    session.clear()
+    return redirect(url_for("main.launch"))

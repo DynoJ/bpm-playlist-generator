@@ -1,7 +1,10 @@
 # playlist_gen/routes.py
-from flask import Blueprint, render_template, session, redirect, url_for
+from flask import Blueprint, render_template, session, redirect, url_for, request
+from firebase_admin import firestore
 
 main = Blueprint("main", __name__)
+db = firestore.client()
+
 
 @main.route("/", methods=["GET"])
 def launch():
@@ -27,4 +30,42 @@ def home():
 
     return render_template("intensity.html", intensities=intensities)
 
+@main.route("/settings")
+def settings_page():
+    spotify_user_id = session.get("spotify_user_id")
+    if not spotify_user_id:
+        return redirect(url_for("main.launch"))
 
+    user_doc = db.collection("users").document(spotify_user_id).get()
+    user_data = {}
+    if user_doc.exists:
+        user_data = user_doc.to_dict()
+
+    return render_template("settings.html", user_data=user_data)
+
+@main.route("/update_preferences", methods=["POST"])
+def update_preferences():
+    """Update user's age (if not set) and playlist duration in Firestore, then redirect to the intensity page."""
+    spotify_user_id = session.get("spotify_user_id")
+    if not spotify_user_id:
+        return redirect(url_for("main.launch"))
+    
+    # Grab form data
+    age = request.form.get("age")
+    duration = request.form.get("duration")
+    
+    user_ref = db.collection("users").document(spotify_user_id)
+    user_doc = user_ref.get()
+    current_data = {}
+    if user_doc.exists:
+        current_data = user_doc.to_dict()
+    
+    updates = {}
+    # Only update age if it's not already set
+    if "age" not in current_data or not current_data["age"]:
+        updates["age"] = age
+    # Duration can be updated anytime
+    updates["duration"] = duration
+
+    user_ref.set(updates, merge=True)
+    return redirect(url_for("main.home"))

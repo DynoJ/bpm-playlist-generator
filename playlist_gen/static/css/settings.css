@@ -1,0 +1,89 @@
+.settings-container {
+    max-width: 500px;
+    margin: 80px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+  
+/* Title styling */
+.settings-title {
+    text-align: center;
+    margin-bottom: 24px;
+    font-size: 1.8rem;
+}
+  
+h2{
+    text-align: center;
+    font-size: 18px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* Account details section */
+.account-details {
+    margin-bottom: 24px;
+}
+  
+/* Align each detail on a new line */
+.accountID,
+.accountNAME {
+    display: flex;          /* Put label + value on the same line */
+    align-items: center;    /* Vertically center them */
+    margin: 8px 0;
+}
+  
+/* Ensure the label and the value line up nicely */
+.accountID strong,
+.accountNAME strong {
+    min-width: 140px;       /* Reserve some space for the label */
+    margin-right: 8px;      /* A bit of gap between label and value */
+}
+  
+/* Preferences form container */
+  preferences-form {
+    margin-bottom: 24px;
+}
+  
+.form-group {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+}
+  
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+  
+.form-group input {
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+  
+/* Small helper text */
+.info-text {
+    font-size: 0.9rem;
+    color: #555;
+    margin-top: 4px;
+}
+  
+/* Save button styling */
+.save-btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 4px;
+    background-color: #ff5722;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+  
+.save-btn:hover {
+    background-color: #e64a19;
+}
+  
