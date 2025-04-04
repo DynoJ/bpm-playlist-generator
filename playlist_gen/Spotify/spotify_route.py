@@ -2,6 +2,7 @@
 import os
 import requests
 import base64
+#import json
 import urllib.parse
 from dotenv import load_dotenv
 from flask import Blueprint, session, redirect, request, url_for
@@ -15,6 +16,45 @@ load_dotenv()
 CLIENT_ID = os.getenv("SPOTIFY_CLIENT_ID")
 CLIENT_SECRET = os.getenv("SPOTIFY_CLIENT_SECRET")
 REDIRECT_URI = os.getenv("SPOTIFY_REDIRECT_URI", "http://127.0.0.1:5000/spotify/callback")
+
+def gen_playlist():
+    # Example parameters for creating a playlist
+    params = {
+        "name": "Generated2",
+        "description": "Generated playlist",
+        "public": False,  # Use a boolean here, not a string
+        "collaborative": False
+    }
+    
+    # 1. Get the user’s access token (ensure you have a valid token in session)
+    access_token = session.get('access_token')
+    if not access_token:
+        # If no token is available, redirect to your login/authorization flow
+        return redirect(url_for("spotify_bp.login"))
+
+    # 2. Identify the user’s Spotify ID or use 'me' for the current user
+    user_id = session.get('spotify_user_id')
+    # If you don’t have user_id, you can also do: url = "https://api.spotify.com/v1/me/playlists"
+    url = f"https://api.spotify.com/v1/users/{user_id}/playlists"
+
+    # 3. Make the POST request to Spotify’s API
+    headers = {
+        "Authorization": f"Bearer {access_token}",
+        "Content-Type": "application/json"
+    }
+    response = requests.post(url, headers=headers, data=json.dumps(params))
+
+    # 4. Handle the response
+    if response.status_code == 201:
+        # Playlist created successfully
+        playlist_data = response.json()
+        # Do something with playlist_data if needed, or redirect
+        print("Playlist created:", playlist_data)
+        return redirect(url_for("playlist"))  # or wherever you want to go
+    else:
+        # Handle errors
+        print("Error creating playlist:", response.text)
+        return f"Error creating playlist: {response.text}", response.status_code
 
 @spotify_bp.route("/login")
 def login():
@@ -43,7 +83,7 @@ def callback():
 
     # Verify state
     if not state or state != session.get("spotify_auth_state"):
-        return "State mismatch. Potential CSRF attack.", 400
+        return "State mismatch. Potential CSRF attack.", 400 # This returns won't return or do anything
 
     # Clear the stored state
     session.pop("spotify_auth_state", None)
@@ -78,7 +118,7 @@ def callback():
     )
 
     if profile_resp.status_code != 200:
-        return f"Failed to get user profile. {profile_resp.text}", 400
+        return f"Failed to get user profile. {profile_resp.text}", 400 # This returns won't return or do anything
 
     profile_data = profile_resp.json()
     spotify_user_id = profile_data["id"]
