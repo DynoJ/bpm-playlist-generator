@@ -51,11 +51,9 @@ def create_app():
     app.register_blueprint(main)
 
     # Register the Spotify blueprint
-    from playlist_gen.Spotify.spotify_route import spotify_bp
+    from playlist_gen.Spotify.spotify_route import spotify_bp, logout_bp
     app.register_blueprint(spotify_bp, url_prefix="/spotify")
-
-    # Optionally disable the old email/password auth endpoints:
-    # from playlist_gen.Users.users_route import users_blueprint
-    # app.register_blueprint(users_blueprint, url_prefix="/users")
+    app.register_blueprint(logout_bp)
+    
 
     return app

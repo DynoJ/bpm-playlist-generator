@@ -27,4 +27,9 @@ def home():
 
     return render_template("intensity.html", intensities=intensities)
 
-
+@main.route("/settings")
+def settings_page():
+    spotify_user_id = session.get("spotify_user_id")
+    if not spotify_user_id:
+        return redirect(url_for("main.launch"))
+    return render_template("settings.html")
