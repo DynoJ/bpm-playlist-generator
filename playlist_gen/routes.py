@@ -27,4 +27,20 @@ def home():
 
     return render_template("intensity.html", intensities=intensities)
 
+@main.route("/intensity/<page_name>", methods=["GET"])
+def intensity_page(page_name):
+    allowed_names = ["rest", "light", "moderate", "high", "max"]
+    if page_name not in allowed_names:
+        return redirect(url_for("main.home"))
+    spotify_user_id = session.get("spotify_user_id")
+    if not spotify_user_id:
+        return redirect(url_for("main.launch"))
+    return render_template("intensity_page.html", page_name=page_name)
 
+@main.route("/intensity/<page_name>/playlist", methods=["GET"])
+def playlist(page_name):
+    
+    spotify_user_id = session.get("spotify_user_id")
+    if not spotify_user_id:
+        return redirect(url_for("main.launch"))
+    return render_template("playlist_page.html", page_name=page_name)
