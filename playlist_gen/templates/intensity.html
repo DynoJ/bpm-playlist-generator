@@ -39,14 +39,52 @@
 <div class="intensity-container">
   <h1>Select Intensity Level</h1>
   <div class="intensity-grid">
-    {% for intensity in intensities %}
-    <button class="intensity-button {{ intensity.class }}" onclick="selectIntensity('{{ intensity.name }}')">
-      <img src="{{ url_for('static', filename='images/' + intensity.image) }}" alt="{{ intensity.name }} Icon">
-      <span>{{ intensity.name }}</span>
-      <small>{{ intensity.bpm_range }}</small>
-    </button>
-    {% endfor %}
-  </div>
+  {% for intensity in intensities %}
+  <button 
+    class="intensity-button {{ intensity.class }}" 
+    onclick="selectIntensity('{{ intensity.bpm_range }}')"
+  >
+    <img src="{{ url_for('static', filename='images/' + intensity.image) }}" alt="{{ intensity.name }} Icon" />
+    <span>{{ intensity.name }}</span>
+    <small>{{ intensity.bpm_range }}</small>
+  </button>
+  {% endfor %}
 </div>
+<script>
+    function selectIntensity(bpmRange) {
+      // Use the actual bpmRange from each button
+      const playlistData = { 
+        name: "PlaylistTest", 
+        public: false,
+        collaborative: false,
+        description:"Testing Playlist Creation"
+        }; 
+      fetch("spotify/create_playlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(playlistData),
+      })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error("HTTP error " + response.status);
+        }
+        return response.json();
+      })
+      .then(data => {
+        if (data.redirect_url) {
+          // The server told us where to go next
+          window.location.href = data.redirect_url;
+        } else {
+          console.error("No redirect URL in JSON response", data);
+        }
+      })
+      .catch(err => {
+        console.error("Playlist creation failed:", err);
+      });
+    }
+  </script>
+</div>
+
+
 
 {% endblock %}

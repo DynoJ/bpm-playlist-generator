@@ -28,8 +28,7 @@
         <input type="number" id="quantity" name="quantity" min="1" max="50" step="1">
         <a id="playlistBtn" class="btn btn-primary" href="{{ url_for('main.playlist', page_name='PLACEHOLDER') }}">
             Generate Playlist
-          </a>
-          
+          </a>  
           <script>
             const segments = window.location.pathname.split('/').filter(Boolean);
             const pageName = segments[1];  // or whichever segment you need

@@ -17,44 +17,28 @@ CLIENT_ID = os.getenv("SPOTIFY_CLIENT_ID")
 CLIENT_SECRET = os.getenv("SPOTIFY_CLIENT_SECRET")
 REDIRECT_URI = os.getenv("SPOTIFY_REDIRECT_URI", "http://127.0.0.1:5000/spotify/callback")
 
-def gen_playlist():
-    # Example parameters for creating a playlist
-    params = {
-        "name": "Generated2",
-        "description": "Generated playlist",
-        "public": False,  # Use a boolean here, not a string
-        "collaborative": False
-    }
-    
-    # 1. Get the user’s access token (ensure you have a valid token in session)
-    access_token = session.get('access_token')
-    if not access_token:
-        # If no token is available, redirect to your login/authorization flow
-        return redirect(url_for("spotify_bp.login"))
+@spotify_bp.route("/create_playlist", methods=["POST"])
+def create_playlist():
+    try:
+        data = request.get_json()
+        
+        new_playlist_id = 42
+        redirect_url = url_for("spotify.show_playlist", playlist_id=new_playlist_id)
+        return (
+            json.dumps({"redirect_url": redirect_url}),
+            200,
+            {"Content-Type": "application/json"}
+        )
+    except Exception as e:
+        return (
+            json.dumps({"error": str(e)}),
+            400,
+            {"Content-Type": "application/json"}
+        )
 
-    # 2. Identify the user’s Spotify ID or use 'me' for the current user
-    user_id = session.get('spotify_user_id')
-    # If you don’t have user_id, you can also do: url = "https://api.spotify.com/v1/me/playlists"
-    url = f"https://api.spotify.com/v1/users/{user_id}/playlists"
-
-    # 3. Make the POST request to Spotify’s API
-    headers = {
-        "Authorization": f"Bearer {access_token}",
-        "Content-Type": "application/json"
-    }
-    response = requests.post(url, headers=headers, data=json.dumps(params))
-
-    # 4. Handle the response
-    if response.status_code == 201:
-        # Playlist created successfully
-        playlist_data = response.json()
-        # Do something with playlist_data if needed, or redirect
-        print("Playlist created:", playlist_data)
-        return redirect(url_for("playlist"))  # or wherever you want to go
-    else:
-        # Handle errors
-        print("Error creating playlist:", response.text)
-        return f"Error creating playlist: {response.text}", response.status_code
+@spotify_bp.route("/playlist/<int:playlist_id>")
+def show_playlist(playlist_id):
+    return f"Showing playlist with ID: {playlist_id}"
 
 @spotify_bp.route("/login")
 def login():
