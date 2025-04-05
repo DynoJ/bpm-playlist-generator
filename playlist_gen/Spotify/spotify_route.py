@@ -17,24 +17,52 @@ CLIENT_ID = os.getenv("SPOTIFY_CLIENT_ID")
 CLIENT_SECRET = os.getenv("SPOTIFY_CLIENT_SECRET")
 REDIRECT_URI = os.getenv("SPOTIFY_REDIRECT_URI", "http://127.0.0.1:5000/spotify/callback")
 
+
 @spotify_bp.route("/create_playlist", methods=["POST"])
 def create_playlist():
-    try:
-        data = request.get_json()
-        
-        new_playlist_id = 42
-        redirect_url = url_for("spotify.show_playlist", playlist_id=new_playlist_id)
-        return (
-            json.dumps({"redirect_url": redirect_url}),
-            200,
-            {"Content-Type": "application/json"}
-        )
-    except Exception as e:
-        return (
-            json.dumps({"error": str(e)}),
-            400,
-            {"Content-Type": "application/json"}
-        )
+    USER_ID = session["spotify_user_id"]
+    ACCESS_TOKEN = session["spotify_access_token"]
+    RANGE = request.form.get("bpn_range")
+    create_url = f"https://api.spotify.com/v1/users/{USER_ID}/playlists"
+    get_all_playlists = f"http://api.spotify.com/v1/users/{USER_ID}/playlists"
+    # Initial Playlist Request Information
+    headers = {
+        "Authorization": f"Bearer {ACCESS_TOKEN}",
+        "Content-Type": "application/json"  
+    }
+    payload = {
+        "name": "TEST PLAYLIST",
+        "description": "TEST DESCRIPTION",
+    }
+    response = requests.post(create_url, headers=headers, data=json.dumps(payload))
+    playlist = response.json() 
+    playlist_print = json.dumps(playlist, indent=4, sort_keys=True)
+    print(playlist_print)
+    if response.status_code not in (200,201):
+        print("Error creating playlist:", response.status_code, response.text)
+        return "ERROR CREATING PLAYLIST"
+    else:
+        print("Playlist created successfully!")
+        # add songs
+        playlist_id = playlist['id']
+        url = f"https://api.spotify.com/v1/playlists/{playlist_id}/tracks"
+        headers = {
+            "Authorization": f"Bearer {ACCESS_TOKEN}",
+            "Content-Type": "application/json"
+        }
+        payload = {
+            "uris": ["spotify:track:4fHDlIntTsRGSyTg5UYZYC"]
+           }
+        response = requests.post(url, headers=headers, data=json.dumps(payload))
+        songs = response.json() 
+        songs = json.dumps(playlist, indent=4, sort_keys=True)
+        print(songs)
+        if response.status_code in (200, 201):
+            print("Tracks added successfully!")
+        else:
+            print("Error adding tracks:", response.status_code, response.text)
+        return redirect(playlist['external_urls']['spotify'])
+
 
 @spotify_bp.route("/playlist/<int:playlist_id>")
 def show_playlist(playlist_id):
