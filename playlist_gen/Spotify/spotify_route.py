@@ -18,11 +18,46 @@ CLIENT_SECRET = os.getenv("SPOTIFY_CLIENT_SECRET")
 REDIRECT_URI = os.getenv("SPOTIFY_REDIRECT_URI", "http://127.0.0.1:5000/spotify/callback")
 
 
+@spotify_bp.route("/test_recco", methods=["GET"])
+def test_recco():
+    url = "https://api.reccobeats.com"
+    #   Recommendations link
+    #   GET /track/recommendation?seeds=00vJzaoxM3Eja1doBUhX0P&seeds=2670c328-c40f-45f4-80df-f48b29296deb&size=10 
+    headers = {
+        'Accept': 'application/json'
+    }
+    payload = {
+        "seeds": "2IInW3ugTqGtnDOGGQMwY4",
+        "size": "10",
+        "danceability": ".2",
+        "loudness": ".4",
+        "valence": ".5"
+    }
+    resp = requests.request("GET", url, headers=headers, data=payload)
+    print(resp.text)
+    return 
+
 @spotify_bp.route("/create_playlist", methods=["POST"])
 def create_playlist():
     USER_ID = session["spotify_user_id"]
     ACCESS_TOKEN = session["spotify_access_token"]
-    RANGE = request.form.get("bpn_range")
+    url = "https://api.reccobeats.com/v1/track/recommendation"
+    #   Recommendations link
+    #   GET /track/recommendation?seeds=00vJzaoxM3Eja1doBUhX0P&seeds=2670c328-c40f-45f4-80df-f48b29296deb&size=10 
+    seeds = "2IInW3ugTqGtnDOGGQMwY4", "43zr9kKkeiQrshvYuvNtfM"
+    headers = {
+        'Accept': 'application/json'
+    }
+    payload = {
+        "seeds": "2IInW3ugTqGtnDOGGQMwY4",
+        "size": 10,
+        "danceability": ".2",
+        "loudness": ".4",
+        "valence": ".5"
+    }
+    resp = requests.get(url, headers=headers, data=payload)
+    print(resp.text)
+    """
     create_url = f"https://api.spotify.com/v1/users/{USER_ID}/playlists"
     get_all_playlists = f"http://api.spotify.com/v1/users/{USER_ID}/playlists"
     # Initial Playlist Request Information
@@ -61,7 +96,8 @@ def create_playlist():
             print("Tracks added successfully!")
         else:
             print("Error adding tracks:", response.status_code, response.text)
-        return redirect(playlist['external_urls']['spotify'])
+        """
+    return redirect(url_for("main.home"))
 
 @spotify_bp.route("/login")
 def login():
