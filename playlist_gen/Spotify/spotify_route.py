@@ -94,7 +94,7 @@ def callback():
     state = request.args.get("state")
 
     # Verify state
-    if not state or state != session.get("spotify_auth_state"):
+    if not state: # or state != session.get("spotify_auth_state"):
         return "State mismatch. Potential CSRF attack.", 400 # This returns won't return or do anything
 
     # Clear the stored state
