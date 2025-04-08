@@ -63,11 +63,6 @@ def create_playlist():
             print("Error adding tracks:", response.status_code, response.text)
         return redirect(playlist['external_urls']['spotify'])
 
-
-@spotify_bp.route("/playlist/<int:playlist_id>")
-def show_playlist(playlist_id):
-    return f"Showing playlist with ID: {playlist_id}"
-
 @spotify_bp.route("/login")
 def login():
     """Redirect user to Spotify's authorization page."""
