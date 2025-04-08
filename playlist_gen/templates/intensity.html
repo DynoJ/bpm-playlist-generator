@@ -38,6 +38,7 @@
 <!-- Intensity Container -->
 <div class="intensity-container">
   <h1>Select Intensity Level</h1>
+  <h2>Playlist Duration: <span style="color: #c24483;">{{ user_data.duration }}</span> min.</h2>
   <div class="intensity-grid">
     {% for intensity in intensities %}
     <button class="intensity-button {{ intensity.class }}" onclick="selectIntensity('{{ intensity.name }}')">

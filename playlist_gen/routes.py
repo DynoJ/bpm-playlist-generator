@@ -27,8 +27,9 @@ def home():
         {"name": "High", "image": "High.png", "bpm_range": "160-180 BPM", "class": "high"},
         {"name": "Max", "image": "Max.png", "bpm_range": "180-200 BPM", "class": "max"},
     ]
-
-    return render_template("intensity.html", intensities=intensities)
+    user_doc = db.collection("users").document(spotify_user_id).get()
+    user_data = user_doc.to_dict()
+    return render_template("intensity.html", intensities=intensities, user_data = user_data)
 
 @main.route("/settings")
 def settings_page():
