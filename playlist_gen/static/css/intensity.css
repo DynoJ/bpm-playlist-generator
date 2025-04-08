@@ -69,7 +69,7 @@
   .intensity-button img {
       display: block;
       max-width: 64px;
-      height: auto;
+      height: 64px;
       margin: 0 auto 8px;
   }
   
@@ -96,7 +96,7 @@
   }
   
   .moderate {
-      background-color:  #ffe74c;
+      background-color:  #f8aaaa;
   }
   
   .high {
@@ -104,7 +104,7 @@
   }
   
   .max {
-      background-color:  #ffffff;
+      background-color:  #ffe74c;
   }
   
   /* Optional: Hover effect */
