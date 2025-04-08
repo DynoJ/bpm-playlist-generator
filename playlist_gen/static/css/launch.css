@@ -4,10 +4,10 @@ body {
     justify-content: center;
     align-items: center;
     height: 100vh;
-    background: linear-gradient(to right, #ff7e5f, #feb47b);
+    background: #000000;
     margin: 0;
     text-align: center;
-    color: #222;
+    color: #ffffff;
 }
 .launch-container h1 {
     font-weight: 600;
@@ -20,17 +20,26 @@ body {
 .launch-btn {
     display: inline-block;
     padding: 12px 24px;
-    background-color: #ff7e5f;
-    color: white;
+    background-color: #23bd32;
+    color: #ffffff;
     text-decoration: none;
     font-size: 18px;
     font-weight: 500;
-    border-radius: 5px;
+    border-radius: 999px;
     transition: background 0.3s ease;
 }
 .btn:hover {
-    background-color: #feb47b;
+    background-color: #d1ffdb;
 }
+
+a:hover {
+    background-color: #d1ffdb;
+    text-decoration: none;
+    color: #000000;
+    font-weight: 500;
+}
+
+
 .footer {
     position: absolute;
     bottom: 20px;

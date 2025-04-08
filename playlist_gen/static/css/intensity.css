@@ -11,7 +11,7 @@
       display: flex;
       flex-direction: column;
       font-family: sans-serif;
-      background-color: #f4f4f4;
+      background-color: #000000;
   }
   
   main {
@@ -30,6 +30,7 @@
       margin-bottom: 20px;
       display: flex;
       justify-content: center;
+      color: #ffffff;
   }
   
   /* Container for overall layout */
@@ -77,32 +78,33 @@
       font-weight: bold;
       margin-bottom: 10px;
       display: block;
+      color: #000000;
   }
   
   .intensity-button small {
       font-size: 0.9rem;
-      color: #555;
+      color: #000000;
   }
   
   /* Color-coded backgrounds for each intensity type */
   .rest {
-      background-color: #b3e5fc;
+      background-color: #38618c;
   }
   
   .light {
-      background-color: #b2dfdb;
+      background-color:  #35a7ff;
   }
   
   .moderate {
-      background-color: #ffe082;
+      background-color:  #ffe74c;
   }
   
   .high {
-      background-color: #ffab91;
+      background-color:  #ff5964;
   }
   
   .max {
-      background-color: #ff8a80;
+      background-color:  #ffffff;
   }
   
   /* Optional: Hover effect */
