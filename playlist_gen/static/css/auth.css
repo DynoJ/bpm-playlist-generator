@@ -4,7 +4,7 @@ body {
     justify-content: center;
     align-items: center;
     height: 100vh;
-    background: linear-gradient(to right, #ff7e5f, #feb47b);
+    background: #000000;
     margin: 0;
     text-align: center;
     color: #222;
@@ -46,15 +46,4 @@ input {
     font-size: 18px;
     cursor: pointer;
     transition: background 0.3s ease;
-}
-.btn:hover {
-    background-color: #feb47b;
-}
-a {
-    text-decoration: none;
-    color: #ff7e5f;
-    font-weight: 500;
-}
-a:hover {
-    color: #feb47b;
 }
