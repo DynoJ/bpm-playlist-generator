@@ -2,12 +2,13 @@
 import os
 import requests
 import base64
+#import json
 import urllib.parse
 from dotenv import load_dotenv
 from flask import Blueprint, session, redirect, request, url_for
 from flask_login import login_user
 from firebase_admin import firestore
-
+import json
 spotify_bp = Blueprint("spotify", __name__)
 db = firestore.client()
 
@@ -15,6 +16,57 @@ load_dotenv()
 CLIENT_ID = os.getenv("SPOTIFY_CLIENT_ID")
 CLIENT_SECRET = os.getenv("SPOTIFY_CLIENT_SECRET")
 REDIRECT_URI = os.getenv("SPOTIFY_REDIRECT_URI", "http://127.0.0.1:5000/spotify/callback")
+
+
+@spotify_bp.route("/create_playlist", methods=["POST"])
+def create_playlist():
+    USER_ID = session["spotify_user_id"]
+    ACCESS_TOKEN = session["spotify_access_token"]
+    RANGE = request.form.get("bpn_range")
+    create_url = f"https://api.spotify.com/v1/users/{USER_ID}/playlists"
+    get_all_playlists = f"http://api.spotify.com/v1/users/{USER_ID}/playlists"
+    # Initial Playlist Request Information
+    headers = {
+        "Authorization": f"Bearer {ACCESS_TOKEN}",
+        "Content-Type": "application/json"  
+    }
+    payload = {
+        "name": "TEST PLAYLIST",
+        "description": "TEST DESCRIPTION",
+    }
+    response = requests.post(create_url, headers=headers, data=json.dumps(payload))
+    playlist = response.json() 
+    playlist_print = json.dumps(playlist, indent=4, sort_keys=True)
+    print(playlist_print)
+    if response.status_code not in (200,201):
+        print("Error creating playlist:", response.status_code, response.text)
+        return "ERROR CREATING PLAYLIST"
+    else:
+        print("Playlist created successfully!")
+        # add songs
+        playlist_id = playlist['id']
+        url = f"https://api.spotify.com/v1/playlists/{playlist_id}/tracks"
+        headers = {
+            "Authorization": f"Bearer {ACCESS_TOKEN}",
+            "Content-Type": "application/json"
+        }
+        payload = {
+            "uris": ["spotify:track:4fHDlIntTsRGSyTg5UYZYC"]
+           }
+        response = requests.post(url, headers=headers, data=json.dumps(payload))
+        songs = response.json() 
+        songs = json.dumps(playlist, indent=4, sort_keys=True)
+        print(songs)
+        if response.status_code in (200, 201):
+            print("Tracks added successfully!")
+        else:
+            print("Error adding tracks:", response.status_code, response.text)
+        return redirect(playlist['external_urls']['spotify'])
+
+
+@spotify_bp.route("/playlist/<int:playlist_id>")
+def show_playlist(playlist_id):
+    return f"Showing playlist with ID: {playlist_id}"
 
 @spotify_bp.route("/login")
 def login():
@@ -43,7 +95,7 @@ def callback():
 
     # Verify state
     if not state or state != session.get("spotify_auth_state"):
-        return "State mismatch. Potential CSRF attack.", 400
+        return "State mismatch. Potential CSRF attack.", 400 # This returns won't return or do anything
 
     # Clear the stored state
     session.pop("spotify_auth_state", None)
@@ -78,7 +130,7 @@ def callback():
     )
 
     if profile_resp.status_code != 200:
-        return f"Failed to get user profile. {profile_resp.text}", 400
+        return f"Failed to get user profile. {profile_resp.text}", 400 # This returns won't return or do anything
 
     profile_data = profile_resp.json()
     spotify_user_id = profile_data["id"]

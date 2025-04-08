@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="playlistgen_container">
+    <!-- Script to extract the section from the URL and store it globally -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+        const currentPath = window.location.pathname;
+        const parts = currentPath.split('/');
+        window.intense = parts[2] || "default";
+        const header = document.getElementById('intenseHeader');
+        mode = window.intense.charAt(0).toUpperCase() + window.intense.slice(1);
+        if (header) {
+            header.innerText = "Playlist\nMode: " + mode ;
+        }
+        
+        // You can use window.intense anywhere else in your scripts later
+        console.log("Global intense value:", window.intense);
+      });
+    </script>
+  
+    <!-- Header where the URL section will be displayed -->
+    <h1 id="intenseHeader"></h1>
+  
+    <div class="playlist">
+        <label for="quantity">Quantity:</label>
+        <input type="number" id="quantity" name="quantity" min="1" max="50" step="1">
+        <a id="playlistBtn" class="btn btn-primary" href="{{ url_for('main.home') }}">
+            Return Home
+          </a>
+    </div>
+  </div>
+  
+{% endblock %}

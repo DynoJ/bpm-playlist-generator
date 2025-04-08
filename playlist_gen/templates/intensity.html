@@ -21,9 +21,9 @@
     }
   
     // Redirect based on selected intensity
-    function selectIntensity(level) {
-      window.location.href = `/intensity/${level.toLowerCase()}`;
-    }
+    // function selectIntensity(level) {
+    //  window.location.href = `/intensity/${level.toLowerCase()}`;
+    //}
   
     // Optional: Close dropdown if user clicks outside of it
     window.addEventListener('click', function(e) {
@@ -40,14 +40,29 @@
   <h1>Select Intensity Level</h1>
   <h2>Playlist Duration: <span style="color: #c24483;">{{ user_data.duration }}</span> min.</h2>
   <div class="intensity-grid">
-    {% for intensity in intensities %}
-    <button class="intensity-button {{ intensity.class }}" onclick="selectIntensity('{{ intensity.name }}')">
-      <img src="{{ url_for('static', filename='images/' + intensity.image) }}" alt="{{ intensity.name }} Icon">
+  {% for intensity in intensities %}
+  <form action="{{ url_for('spotify.create_playlist') }}" method="POST">
+    <!-- Optional: any hidden fields to send data to the server -->
+    <input type="hidden" name="bpm_range" value="{{ intensity.bpm_range }}">
+    <button 
+      type="submit" 
+      class="intensity-button {{ intensity.class }}"
+    >
+      <img 
+        src="{{ url_for('static', filename='images/' + intensity.image) }}" 
+        alt="{{ intensity.name }} Icon"
+      />
       <span>{{ intensity.name }}</span>
       <small>{{ intensity.bpm_range }}</small>
     </button>
-    {% endfor %}
-  </div>
+  </form>
+  {% endfor %}
 </div>
+<script>
+
+  </script>
+</div>
+
+
 
 {% endblock %}
