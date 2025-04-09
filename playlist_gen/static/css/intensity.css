@@ -11,7 +11,7 @@
       display: flex;
       flex-direction: column;
       font-family: sans-serif;
-      background-color: #000000;
+      background-color: #191919;
   }
   
   main {
@@ -40,6 +40,7 @@
       align-items: center;
       margin-bottom: 40px;
       max-width: 1000px;
+      position: relative;
   }
   
   /* Grid for intensity buttons */
@@ -53,7 +54,7 @@
   
   /* Style for each intensity button (updated from .intensity-box) */
   .intensity-button {
-      margin-top: 35px;
+      margin-top: 20px;
       width: 180px;
       border: none;
       border-radius: 6px;
@@ -175,7 +176,29 @@
     outline: none;
   }
   
-  /* Hover effect for dropdown buttons */
-  .profile-dropdown button:hover {
-    background-color: #f0f0f0;
+  @media (max-width: 600px) {
+    .profile-menu {
+      top: 5px;
+    }
+    
+    .intensity-grid {
+      gap: 10px; /* ✅ Reduce gap for mobile */
+    }
+
+    .intensity-container {
+      margin-bottom: 60px;
+    }
+  
+    body {
+      padding-bottom: 40px;
+    }
+  
+    .intensity-button.max {
+      margin-bottom: 20px;
+    }
+  
+    h1 {
+      margin-top: 40px;
+      font-size: 20px;
+    }
   }

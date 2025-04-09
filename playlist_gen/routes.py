@@ -2,6 +2,38 @@
 from flask import Blueprint, render_template, session, redirect, url_for, request, abort
 from firebase_admin import firestore
 
+def calculate_bpm_ranges(age=None):
+    # Default to age 25 if not provided
+    target_age = int(age) if age else 25
+
+    if 20 <= target_age <= 30:
+        # Hardcoded "golden range" for 20–30 years old
+        ranges = [
+            {"name": "Rest", "bpm_range": "100-120 BPM", "class": "rest", "image": "Rest.png"},
+            {"name": "Light", "bpm_range": "120-140 BPM", "class": "light", "image": "Light.png"},
+            {"name": "Moderate", "bpm_range": "140-160 BPM", "class": "moderate", "image": "Moderate.png"},
+            {"name": "High", "bpm_range": "160-180 BPM", "class": "high", "image": "High.png"},
+            {"name": "Max", "bpm_range": "180-200 BPM", "class": "max", "image": "Max.png"},
+        ]
+        return ranges
+    else:
+        # For all other ages, calculate dynamically
+        target_age = int(round(target_age / 5) * 5)
+        max_hr = 220 - target_age
+
+        def round_bpm(value):
+            return int(round(value / 5) * 5)
+
+        ranges = [
+            {"name": "Rest", "bpm_range": f"{round_bpm(max_hr * 0.5)}-{round_bpm(max_hr * 0.6)} BPM", "class": "rest", "image": "Rest.png"},
+            {"name": "Light", "bpm_range": f"{round_bpm(max_hr * 0.6)}-{round_bpm(max_hr * 0.7)} BPM", "class": "light", "image": "Light.png"},
+            {"name": "Moderate", "bpm_range": f"{round_bpm(max_hr * 0.7)}-{round_bpm(max_hr * 0.8)} BPM", "class": "moderate", "image": "Moderate.png"},
+            {"name": "High", "bpm_range": f"{round_bpm(max_hr * 0.8)}-{round_bpm(max_hr * 0.9)} BPM", "class": "high", "image": "High.png"},
+            {"name": "Max", "bpm_range": f"{round_bpm(max_hr * 0.9)}-{round_bpm(max_hr)} BPM", "class": "max", "image": "Max.png"},
+        ]
+
+        return ranges
+
 main = Blueprint("main", __name__)
 db = firestore.client()
 
@@ -20,16 +52,13 @@ def home():
     if not spotify_user_id:
         return redirect(url_for("main.launch"))
     
-    intensities = [
-        {"name": "Rest", "image": "Rest.png", "bpm_range": "100-120 BPM", "class": "rest"},
-        {"name": "Light", "image": "Light.png", "bpm_range": "120-140 BPM", "class": "light"},
-        {"name": "Moderate", "image": "Moderate.png", "bpm_range": "140-160 BPM", "class": "moderate"},
-        {"name": "High", "image": "High.png", "bpm_range": "160-180 BPM", "class": "high"},
-        {"name": "Max", "image": "Max.png", "bpm_range": "180-200 BPM", "class": "max"},
-    ]
     user_doc = db.collection("users").document(spotify_user_id).get()
     user_data = user_doc.to_dict()
-    return render_template("intensity.html", intensities=intensities, user_data = user_data)
+
+    user_age = user_data.get("age") if user_data else None
+    intensities = calculate_bpm_ranges(age=user_age)
+
+    return render_template("intensity.html", intensities=intensities, user_data=user_data)
 
 @main.route("/intensity/<page_name>", methods=["GET"])
 def intensity_page(page_name):
