@@ -41,6 +41,7 @@
       margin-bottom: 40px;
       max-width: 1000px;
       position: relative;
+      overflow: visible; 
   }
   
   /* Grid for intensity buttons */
@@ -148,7 +149,7 @@
     border-radius: 5px;
     overflow: hidden;
     min-width: 150px;
-    display: none; /* Initially hidden */
+    display: none; 
   }
   
   /* Hide dropdown by default */
@@ -180,11 +181,23 @@
     .profile-menu {
       top: 5px;
     }
-    
+  
+    .profile-dropdown {
+      position: absolute;
+      top: 45px; /* ✅ Better spacing below icon */
+      right: 0;
+      background: white;
+      box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+      border-radius: 5px;
+      overflow: hidden;
+      min-width: 150px;
+      z-index: 1000;
+    }
+  
     .intensity-grid {
       gap: 10px; /* ✅ Reduce gap for mobile */
     }
-
+  
     .intensity-container {
       margin-bottom: 60px;
     }
