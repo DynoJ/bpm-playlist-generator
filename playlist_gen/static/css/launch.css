@@ -4,7 +4,7 @@ body {
     justify-content: center;
     align-items: center;
     height: 100vh;
-    background: #000000;
+    background: #191919;
     margin: 0;
     text-align: center;
     color: #ffffff;
@@ -48,3 +48,19 @@ a:hover {
     font-size: 14px;
     color: rgba(0, 0, 0, 0.7);
 }
+
+/* Default (desktop) — keep inline */
+.mobile-line {
+    display: inline;
+  }
+  
+  /* Mobile view — stack vertically */
+  @media (max-width: 600px) {
+    .mobile-line {
+      display: block;
+    }
+  
+    h1 {
+      line-height: 1.3;
+    }
+  }

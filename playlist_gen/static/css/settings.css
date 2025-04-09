@@ -88,3 +88,18 @@ h2{
     background-color: #267036;
 }
   
+/* Mobile view adjustments */
+@media (max-width: 600px) {
+    .profile-menu {
+        top: 25px; /* Increase spacing from the top */
+        right: 15px; /* Adjust if needed */
+    }
+
+    .intensity-container {
+        margin-bottom: 60px; /* Add space at the bottom */
+    }
+
+    body {
+        padding-bottom: 40px; /* Creates breathing room for watermark */
+    }
+}

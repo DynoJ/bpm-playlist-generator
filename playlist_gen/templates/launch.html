@@ -4,7 +4,11 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/launch.css') }}">
 
 <div class="launch-container">
-    <h1>Welcome to BPM-Playlists</h1>
+    <h1>
+        <span class="mobile-line">Welcome</span>
+        <span class="mobile-line">to</span>
+        <span class="mobile-line">BPM-Playlists</span>
+    </h1>
     <p>Generate custom playlists based on your preferred BPM range and automatically save them to your Spotify account.</p>
     
 <a href="{{ url_for('spotify.login') }}" class="launch-btn">Log in with Spotify</a>
