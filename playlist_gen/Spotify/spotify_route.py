@@ -2,8 +2,8 @@
 import os
 import requests
 import base64
-#import json
 import urllib.parse
+from urllib.parse import urlencode
 from dotenv import load_dotenv
 from flask import Blueprint, session, redirect, request, url_for
 from flask_login import login_user
@@ -17,62 +17,88 @@ CLIENT_ID = os.getenv("SPOTIFY_CLIENT_ID")
 CLIENT_SECRET = os.getenv("SPOTIFY_CLIENT_SECRET")
 REDIRECT_URI = os.getenv("SPOTIFY_REDIRECT_URI", "http://127.0.0.1:5000/spotify/callback")
 
-
-@spotify_bp.route("/test_recco", methods=["GET"])
-def test_recco():
-    url = "https://api.reccobeats.com"
-    #   Recommendations link
-    #   GET /track/recommendation?seeds=00vJzaoxM3Eja1doBUhX0P&seeds=2670c328-c40f-45f4-80df-f48b29296deb&size=10 
+def get_songs(intensity):
+    # Pick Size
+    size = 10
+    # Pick Seeds
+    seeds = {
+        "rest": ["5UFtKaL5KBumqv4tpgdm0p", "7oOOI85fVQvVnK5ynNMdW7"],
+        "light": ["6u6zz0L8ibqw6wpXGcJeBj", "1f5cbQtDrykjarZVrShaDI"] ,
+        "moderate": ["2zEu6YR2jdj4oIaJit71ME", "6zSLy6mrBrMlzaIn9UDw6o"],
+        "high": ["71Ea3kcgqRafSYJmGXchko", "4CzhtKifG867Lu5DNQVBSA"], 
+        "max": ["54MXF9I8s3DuiQo3g0gZ5k", ""], 
+    }
+    # Creating the Request
+    fseeds = ",".join(seeds[intensity])
+    query = f"size={size}&seeds={fseeds}"
+    url = "https://api.reccobeats.com/v1/track/recommendation?"
     headers = {
         'Accept': 'application/json'
     }
-    payload = {
-        "seeds": "2IInW3ugTqGtnDOGGQMwY4",
-        "size": "10",
-        "danceability": ".2",
-        "loudness": ".4",
-        "valence": ".5"
-    }
-    resp = requests.request("GET", url, headers=headers, data=payload)
-    print(resp.text)
-    return 
+    params = {}
+    if intensity is "rest":
+        params = {
+            "danceability": .5,
+            "energy": .5
+        }
+    if intensity is "light":
+        params = {
+            "danceability": .3,
+            "energy": .3,
+        }
+    if intensity is "moderate":
+        params = {
+            "danceability": .5,
+            "energy": .5
+        }
+    if intensity is "high":
+        params = {
+            "danceability": .5,
+            "energy": .5
+        }
+    if intensity is "Max":
+        params = {
+            "danceability": .5,
+            "energy": .5
+        }
+    params = urlencode(params)
+    req = url + query + '&' + params 
+    resp = requests.get(req, headers=headers)
+    print("Request url: " + req)
+    #
+    songs = resp.json() 
+    track_ids = []
+    #songjson = json.dumps(songs, indent=4, sort_keys=True)
+    for track in songs.get("content", []):
+        ref = track.get("href", "")
+        if "track/" in ref:
+            id = ref.split("track/")[-1]
+            track_ids.append(id)
+    spotify_uris = [f"spotify:track:{track_id}" for track_id in track_ids]
+    return spotify_uris 
 
 @spotify_bp.route("/create_playlist", methods=["POST"])
 def create_playlist():
     USER_ID = session["spotify_user_id"]
     ACCESS_TOKEN = session["spotify_access_token"]
-    url = "https://api.reccobeats.com/v1/track/recommendation"
-    #   Recommendations link
-    #   GET /track/recommendation?seeds=00vJzaoxM3Eja1doBUhX0P&seeds=2670c328-c40f-45f4-80df-f48b29296deb&size=10 
-    seeds = "2IInW3ugTqGtnDOGGQMwY4", "43zr9kKkeiQrshvYuvNtfM"
-    headers = {
-        'Accept': 'application/json'
-    }
-    payload = {
-        "seeds": "2IInW3ugTqGtnDOGGQMwY4",
-        "size": 10,
-        "danceability": ".2",
-        "loudness": ".4",
-        "valence": ".5"
-    }
-    resp = requests.get(url, headers=headers, data=payload)
-    print(resp.text)
-    """
+    intensity_type = request.form.get("intensity")
+    track_ids = get_songs(intensity_type.lower())
+    #track_list = list(track_ids)
     create_url = f"https://api.spotify.com/v1/users/{USER_ID}/playlists"
-    get_all_playlists = f"http://api.spotify.com/v1/users/{USER_ID}/playlists"
+    #get_all_playlists = f"http://api.spotify.com/v1/users/{USER_ID}/playlists"
     # Initial Playlist Request Information
     headers = {
         "Authorization": f"Bearer {ACCESS_TOKEN}",
         "Content-Type": "application/json"  
     }
     payload = {
-        "name": "TEST PLAYLIST",
-        "description": "TEST DESCRIPTION",
+        "name": f"{intensity_type} Playlist",
+        "description": f"Playlist made for {intensity_type}",
     }
     response = requests.post(create_url, headers=headers, data=json.dumps(payload))
     playlist = response.json() 
-    playlist_print = json.dumps(playlist, indent=4, sort_keys=True)
-    print(playlist_print)
+    #playlist_print = json.dumps(playlist, indent=4, sort_keys=True)
+    #print(playlist_print)
     if response.status_code not in (200,201):
         print("Error creating playlist:", response.status_code, response.text)
         return "ERROR CREATING PLAYLIST"
@@ -86,18 +112,19 @@ def create_playlist():
             "Content-Type": "application/json"
         }
         payload = {
-            "uris": ["spotify:track:4fHDlIntTsRGSyTg5UYZYC"]
+            "uris": list(track_ids)
            }
         response = requests.post(url, headers=headers, data=json.dumps(payload))
         songs = response.json() 
-        songs = json.dumps(playlist, indent=4, sort_keys=True)
-        print(songs)
+        #songs = json.dumps(playlist, indent=4, sort_keys=True)
+        #print(songs)
         if response.status_code in (200, 201):
             print("Tracks added successfully!")
         else:
             print("Error adding tracks:", response.status_code, response.text)
-        """
-    return redirect(url_for("main.home"))
+    
+    # (playlist['external_urls']['spotify'])
+    return redirect(playlist['external_urls']['spotify'])
 
 @spotify_bp.route("/login")
 def login():
