@@ -36,27 +36,27 @@ def get_songs(intensity):
         'Accept': 'application/json'
     }
     params = {}
-    if intensity is "rest":
+    if intensity == "rest":
         params = {
             "danceability": .5,
             "energy": .5
         }
-    if intensity is "light":
+    if intensity == "light":
         params = {
             "danceability": .3,
             "energy": .3,
         }
-    if intensity is "moderate":
+    if intensity == "moderate":
         params = {
             "danceability": .5,
             "energy": .5
         }
-    if intensity is "high":
+    if intensity == "high":
         params = {
             "danceability": .5,
             "energy": .5
         }
-    if intensity is "Max":
+    if intensity == "max":
         params = {
             "danceability": .5,
             "energy": .5
