@@ -40,6 +40,7 @@
   <form action="{{ url_for('spotify.create_playlist') }}" method="POST">
     <!-- Optional: any hidden fields to send data to the server -->
     <input type="hidden" name="bpm_range" value="{{ intensity.bpm_range }}">
+    <input type = "hidden" name="intensity" value="{{intensity.name}}">
     <button 
       type="submit" 
       class="intensity-button {{ intensity.class }}"

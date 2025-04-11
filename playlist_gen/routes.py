@@ -37,7 +37,6 @@ def calculate_bpm_ranges(age=None):
 main = Blueprint("main", __name__)
 db = firestore.client()
 
-
 @main.route("/", methods=["GET"])
 def launch():
     """Landing page. Redirects logged-in users to home."""
@@ -48,6 +47,7 @@ def launch():
 
 @main.route("/home", methods=["GET"])
 def home():
+    """Home page that displays intensity options."""
     spotify_user_id = session.get("spotify_user_id")
     if not spotify_user_id:
         return redirect(url_for("main.launch"))
@@ -83,25 +83,29 @@ def settings_page():
     spotify_user_id = session.get("spotify_user_id")
     if not spotify_user_id:
         return redirect(url_for("main.launch"))
-
+    
     user_doc = db.collection("users").document(spotify_user_id).get()
     user_data = {}
     if user_doc.exists:
         user_data = user_doc.to_dict()
-
     return render_template("settings.html", user_data=user_data)
 
 @main.route("/update_preferences", methods=["POST"])
 def update_preferences():
-    """Update user's age (if not set) and playlist duration in Firestore, then redirect to the intensity page."""
+    """
+    Update the user's preferences (age and number of songs).
+    Age is saved only once; song count can be updated anytime.
+    After updating, redirect the user to the home (intensity) page.
+    """
     spotify_user_id = session.get("spotify_user_id")
     if not spotify_user_id:
         return redirect(url_for("main.launch"))
     
-    # Grab form data
     age = request.form.get("age")
-    duration = request.form.get("duration")
-    
+    song_count = int(request.form.get("song_count", 10))
+    if song_count not in [10, 20, 30, 40, 50]:
+        song_count = 10  # Safety fallback
+
     user_ref = db.collection("users").document(spotify_user_id)
     user_doc = user_ref.get()
     current_data = {}
@@ -110,10 +114,10 @@ def update_preferences():
     
     updates = {}
     # Only update age if it's not already set
-    if "age" not in current_data or not current_data["age"]:
+    if "age" not in current_data or not current_data.get("age"):
         updates["age"] = age
-    # Duration can be updated anytime
-    updates["duration"] = duration
+    # Song count can be updated anytime
+    updates["song_count"] = song_count
 
     user_ref.set(updates, merge=True)
     return redirect(url_for("main.home"))

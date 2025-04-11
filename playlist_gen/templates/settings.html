@@ -42,12 +42,16 @@
           </div>
           
           <div class="form-group">
-            <label for="duration">Playlist Duration (minutes)</label>
-            <input type="number" id="duration" name="duration"
-                   value="{{ user_data.duration if user_data.duration is defined else '' }}"
-                   placeholder="e.g., 30" required max="120">
+            <label for="song_count">Number of Songs</label>
+            <select id="song_count" name="song_count" required>
+              <option value="10" {% if user_data.song_count == 10 %}selected{% endif %}>10 Songs</option>
+              <option value="20" {% if user_data.song_count == 20 %}selected{% endif %}>20 Songs</option>
+              <option value="30" {% if user_data.song_count == 30 %}selected{% endif %}>30 Songs</option>
+              <option value="40" {% if user_data.song_count == 40 %}selected{% endif %}>40 Songs</option>
+              <option value="50" {% if user_data.song_count == 50 %}selected{% endif %}>50 Songs</option>
+            </select>
           </div>
-  
+   
       <button type="submit" class="save-btn">Save Preferences</button>
     </form>
   </div>
