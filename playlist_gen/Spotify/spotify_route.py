@@ -165,7 +165,7 @@ def callback():
     state = request.args.get("state")
 
     # Verify state
-    if not state:  # or state != session.get("spotify_auth_state"):
+    if not state:
         return "State mismatch. Potential CSRF attack.", 400
 
     # Clear the stored state
@@ -212,16 +212,22 @@ def callback():
     session["spotify_refresh_token"] = refresh_token
     session["spotify_user_id"] = spotify_user_id
 
-    # Store in Firestore database
+    # 🔥 Read existing Firestore data
     user_ref = db.collection("users").document(spotify_user_id)
+    user_doc = user_ref.get()
+    existing_data = user_doc.to_dict() if user_doc.exists else {}
+
+    # Prepare merged data
     user_data = {
         "spotify_user_id": spotify_user_id,
         "display_name": display_name,
         "access_token": access_token,
         "refresh_token": refresh_token,
-        "song_count": 10,  # default value
-        "age": None  # default value
+        "song_count": existing_data.get("song_count", 10),
+        "age": existing_data.get("age", None)
     }
+
+    # Save to Firestore
     user_ref.set(user_data, merge=True)
 
     print(f"User {spotify_user_id} stored in Firestore.")
