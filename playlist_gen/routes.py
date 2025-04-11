@@ -93,8 +93,8 @@ def settings_page():
 @main.route("/update_preferences", methods=["POST"])
 def update_preferences():
     """
-    Update the user's preferences (age and playlist duration).
-    Age is saved only once; duration can be updated anytime.
+    Update the user's preferences (age and number of songs).
+    Age is saved only once; song count can be updated anytime.
     After updating, redirect the user to the home (intensity) page.
     """
     spotify_user_id = session.get("spotify_user_id")
@@ -102,8 +102,10 @@ def update_preferences():
         return redirect(url_for("main.launch"))
     
     age = request.form.get("age")
-    duration = request.form.get("duration")
-    
+    song_count = int(request.form.get("song_count", 10))
+    if song_count not in [10, 20, 30, 40, 50]:
+        song_count = 10  # Safety fallback
+
     user_ref = db.collection("users").document(spotify_user_id)
     user_doc = user_ref.get()
     current_data = {}
@@ -114,8 +116,8 @@ def update_preferences():
     # Only update age if it's not already set
     if "age" not in current_data or not current_data.get("age"):
         updates["age"] = age
-    # Duration can be updated anytime
-    updates["duration"] = duration
+    # Song count can be updated anytime
+    updates["song_count"] = song_count
 
     user_ref.set(updates, merge=True)
     return redirect(url_for("main.home"))

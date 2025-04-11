@@ -21,9 +21,9 @@ CLIENT_ID = os.getenv("SPOTIFY_CLIENT_ID")
 CLIENT_SECRET = os.getenv("SPOTIFY_CLIENT_SECRET")
 REDIRECT_URI = os.getenv("SPOTIFY_REDIRECT_URI", "http://127.0.0.1:5000/spotify/callback")
 
-def get_songs(intensity):
-    # Pick Size
-    size = 10
+def get_songs(intensity, song_count):
+    
+    size = song_count
     # Pick Seeds
     seeds = {
         "rest": ["5UFtKaL5KBumqv4tpgdm0p", "7oOOI85fVQvVnK5ynNMdW7"],
@@ -86,7 +86,12 @@ def create_playlist():
     USER_ID = session["spotify_user_id"]
     ACCESS_TOKEN = session["spotify_access_token"]
     intensity_type = request.form.get("intensity")
-    track_ids = get_songs(intensity_type.lower())
+    user_doc = db.collection("users").document(USER_ID).get()
+    user_data = user_doc.to_dict() if user_doc.exists else {}
+    song_count = int(user_data.get("song_count", 10))
+    if song_count not in [10, 20, 30, 40, 50]:
+        song_count = 10
+    track_ids = get_songs(intensity_type.lower(), song_count)
     #track_list = list(track_ids)
     create_url = f"https://api.spotify.com/v1/users/{USER_ID}/playlists"
     #get_all_playlists = f"http://api.spotify.com/v1/users/{USER_ID}/playlists"
