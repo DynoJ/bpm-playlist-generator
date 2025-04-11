@@ -165,14 +165,17 @@ def callback():
     state = request.args.get("state")
 
     # Verify state
-    if not state: # or state != session.get("spotify_auth_state"):
-        return "State mismatch. Potential CSRF attack.", 400 # This returns won't return or do anything
+    if not state:  # or state != session.get("spotify_auth_state"):
+        return "State mismatch. Potential CSRF attack.", 400
 
     # Clear the stored state
     session.pop("spotify_auth_state", None)
+
+    # Prepare token exchange
     token_url = "https://accounts.spotify.com/api/token"
     auth_str = f"{CLIENT_ID}:{CLIENT_SECRET}"
     b64_auth = base64.b64encode(auth_str.encode()).decode()
+
     headers = {
         "Authorization": f"Basic {b64_auth}",
         "Content-Type": "application/x-www-form-urlencoded"
@@ -182,26 +185,47 @@ def callback():
         "code": code,
         "redirect_uri": REDIRECT_URI
     }
+
+    # Request token
     resp = requests.post(token_url, headers=headers, data=data)
     if resp.status_code != 200:
         return f"Failed to get token. {resp.text}", 400
+
     tokens = resp.json()
     access_token = tokens["access_token"]
     refresh_token = tokens["refresh_token"]
+
+    # Get user profile info
     profile_resp = requests.get(
         "https://api.spotify.com/v1/me",
         headers={"Authorization": f"Bearer {access_token}"}
     )
     if profile_resp.status_code != 200:
-        return f"Failed to get user profile. {profile_resp.text}", 400 # This returns won't return or do anything
+        return f"Failed to get user profile. {profile_resp.text}", 400
 
     profile_data = profile_resp.json()
     spotify_user_id = profile_data["id"]
     display_name = profile_data.get("display_name", "NoName")
+
+    # Store in session
     session["spotify_access_token"] = access_token
     session["spotify_refresh_token"] = refresh_token
     session["spotify_user_id"] = spotify_user_id
-    # Optionally update Firestore with user info here.
+
+    # Store in Firestore database
+    user_ref = db.collection("users").document(spotify_user_id)
+    user_data = {
+        "spotify_user_id": spotify_user_id,
+        "display_name": display_name,
+        "access_token": access_token,
+        "refresh_token": refresh_token,
+        "song_count": 10,  # default value
+        "age": None  # default value
+    }
+    user_ref.set(user_data, merge=True)
+
+    print(f"User {spotify_user_id} stored in Firestore.")
+
     return redirect(url_for("main.home"))
 
 @spotify_bp.route("/generate_playlist/<level>")
