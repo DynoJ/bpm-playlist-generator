@@ -1,6 +1,7 @@
 # playlist_gen/routes.py
 from flask import Blueprint, render_template, session, redirect, url_for, request, abort
 from firebase_admin import firestore
+from playlist_gen.Spotify.spotify_helper import require_spotify_session
 
 def calculate_bpm_ranges(age=None):
     # Default to age 25 if not provided
@@ -46,6 +47,7 @@ def launch():
     return render_template("launch.html")
 
 @main.route("/home", methods=["GET"])
+@require_spotify_session
 def home():
     """Home page that displays intensity options."""
     spotify_user_id = session.get("spotify_user_id")
@@ -61,6 +63,7 @@ def home():
     return render_template("intensity.html", intensities=intensities, user_data=user_data)
 
 @main.route("/intensity/<page_name>", methods=["GET"])
+@require_spotify_session
 def intensity_page(page_name):
     allowed_names = ["rest", "light", "moderate", "high", "max"]
     if page_name not in allowed_names:
@@ -71,6 +74,7 @@ def intensity_page(page_name):
     return render_template("intensity_page.html", page_name=page_name)
 
 @main.route("/intensity/<page_name>/playlist", methods=["GET"])
+@require_spotify_session
 def playlist(page_name):
     
     spotify_user_id = session.get("spotify_user_id")
@@ -79,6 +83,7 @@ def playlist(page_name):
     return render_template("playlist_page.html", page_name=page_name)
 
 @main.route("/settings")
+@require_spotify_session
 def settings_page():
     spotify_user_id = session.get("spotify_user_id")
     if not spotify_user_id:
@@ -91,6 +96,7 @@ def settings_page():
     return render_template("settings.html", user_data=user_data)
 
 @main.route("/update_preferences", methods=["POST"])
+@require_spotify_session
 def update_preferences():
     """
     Update the user's preferences (age and number of songs).
