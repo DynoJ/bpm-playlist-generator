@@ -172,7 +172,13 @@ h1 {
     font-size: 1rem;
     outline: none;
 }
-  
+
+.profile-dropdown button:hover {
+    background-color: #1DB954;
+    color: #ffffff;
+    cursor: pointer;
+}
+
 @media (max-width: 600px) {
     .profile-menu {
         position: absolute;

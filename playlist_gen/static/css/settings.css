@@ -91,6 +91,20 @@ h2 {
     border-color: #b91d1d;
 }
 
+.form-group select:hover {
+    background-color: #1a1a1a;
+    border-color: #1DB954;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.form-group select:focus {
+    background-color: #1a1a1a;
+    border-color: #1DB954;
+    color: #ffffff;
+}
+
 /* Helper text */
 .info-text {
     font-size: 0.75rem;
@@ -116,6 +130,12 @@ h2 {
 
 .save-btn:hover {
     background-color: #1ed760;
+}
+
+.profile-dropdown button:hover {
+    background-color: #1DB954;
+    color: #ffffff;
+    cursor: pointer;
 }
 
 /* Mobile view adjustments */
