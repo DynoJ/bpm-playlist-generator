@@ -1,6 +1,12 @@
-# playlist_gen/routes.py
 from flask import Blueprint, render_template, session, redirect, url_for, request, abort
 from firebase_admin import firestore
+from playlist_gen.Spotify.spotify_helper import require_spotify_session
+from datetime import date
+
+def calculate_age_from_birthdate(birthdate_str):
+    birthdate = date.fromisoformat(birthdate_str)
+    today = date.today()
+    return today.year - birthdate.year - ((today.month, today.day) < (birthdate.month, birthdate.day))
 
 def calculate_bpm_ranges(age=None):
     # Default to age 25 if not provided
@@ -46,6 +52,7 @@ def launch():
     return render_template("launch.html")
 
 @main.route("/home", methods=["GET"])
+@require_spotify_session
 def home():
     """Home page that displays intensity options."""
     spotify_user_id = session.get("spotify_user_id")
@@ -55,12 +62,14 @@ def home():
     user_doc = db.collection("users").document(spotify_user_id).get()
     user_data = user_doc.to_dict()
 
-    user_age = user_data.get("age") if user_data else None
+    user_birthdate = user_data.get("birthdate") if user_data else None
+    user_age = calculate_age_from_birthdate(user_birthdate) if user_birthdate else None
     intensities = calculate_bpm_ranges(age=user_age)
 
     return render_template("intensity.html", intensities=intensities, user_data=user_data)
 
 @main.route("/intensity/<page_name>", methods=["GET"])
+@require_spotify_session
 def intensity_page(page_name):
     allowed_names = ["rest", "light", "moderate", "high", "max"]
     if page_name not in allowed_names:
@@ -71,6 +80,7 @@ def intensity_page(page_name):
     return render_template("intensity_page.html", page_name=page_name)
 
 @main.route("/intensity/<page_name>/playlist", methods=["GET"])
+@require_spotify_session
 def playlist(page_name):
     
     spotify_user_id = session.get("spotify_user_id")
@@ -79,6 +89,7 @@ def playlist(page_name):
     return render_template("playlist_page.html", page_name=page_name)
 
 @main.route("/settings")
+@require_spotify_session
 def settings_page():
     spotify_user_id = session.get("spotify_user_id")
     if not spotify_user_id:
@@ -91,6 +102,7 @@ def settings_page():
     return render_template("settings.html", user_data=user_data)
 
 @main.route("/update_preferences", methods=["POST"])
+@require_spotify_session
 def update_preferences():
     """
     Update the user's preferences (age and number of songs).
@@ -101,7 +113,7 @@ def update_preferences():
     if not spotify_user_id:
         return redirect(url_for("main.launch"))
     
-    age = request.form.get("age")
+    birthdate = request.form.get("birthdate")  # Expect format YYYY-MM-DD
     song_count = int(request.form.get("song_count", 10))
     if song_count not in [10, 20, 30, 40, 50]:
         song_count = 10  # Safety fallback
@@ -111,12 +123,11 @@ def update_preferences():
     current_data = {}
     if user_doc.exists:
         current_data = user_doc.to_dict()
-    
+
     updates = {}
-    # Only update age if it's not already set
-    if "age" not in current_data or not current_data.get("age"):
-        updates["age"] = age
-    # Song count can be updated anytime
+    # Only update birthdate if it's not already set
+    if "birthdate" not in current_data or not current_data.get("birthdate"):
+        updates["birthdate"] = birthdate
     updates["song_count"] = song_count
 
     user_ref.set(updates, merge=True)

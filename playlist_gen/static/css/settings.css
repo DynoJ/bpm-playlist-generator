@@ -1,105 +1,168 @@
-.settings-container {
-    max-width: 500px;
-    margin: 80px auto;
-    padding: 20px;
-    background-color: #ffffff;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+/* Base */
+body {
+    background-color: #191919;
+    color: #b3b3b3;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 0;
 }
-  
+
+/* Container */
+.settings-container {
+    width: 100%;
+    max-width: 400px;
+    margin: 80px auto;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
 /* Title styling */
 .settings-title {
-    text-align: center;
-    margin-bottom: 24px;
-    font-size: 1.8rem;
-    color: #000000;
-}
-  
-h2{
-    text-align: center;
-    font-size: 18px;
-    width: 100%;
-    display: flex;
-    justify-content: center;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #ffffff;
+    margin-bottom: 32px;
 }
 
-/* Account details section */
-.account-details {
-    margin-bottom: 24px;
+/* Section headings */
+h2 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 16px;
 }
-  
-/* Align each detail on a new line */
+
+/* Account details */
+.account-details {
+    margin-bottom: 32px;
+    font-size: 0.9rem;
+}
+
 .accountID,
 .accountNAME {
-    display: flex;          /* Put label + value on the same line */
-    align-items: center;    /* Vertically center them */
-    margin: 8px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 6px 0;
+    color: #b3b3b3;
 }
-  
-/* Ensure the label and the value line up nicely */
+
 .accountID strong,
 .accountNAME strong {
-    min-width: 140px;       /* Reserve some space for the label */
-    margin-right: 8px;      /* A bit of gap between label and value */
+    margin-right: 8px;
+    color: #ffffff;
 }
-  
-/* Preferences form container */
-  preferences-form {
-    margin-bottom: 24px;
+
+/* Preferences form */
+.preferences-form {
+    margin-bottom: 32px;
 }
-  
+
 .form-group {
-    margin-bottom: 16px;
-    display: flex;
-    flex-direction: column;
+    margin-bottom: 20px;
+    text-align: left;
 }
-  
+
 .form-group label {
-    font-weight: 600;
+    display: block;
     margin-bottom: 6px;
-}
-  
-.form-group input {
-    padding: 8px;
-    border-radius: 4px;
-    border: 1px solid #ccc;
-}
-  
-/* Small helper text */
-.info-text {
-    font-size: 0.9rem;
-    color: #000000;
-    margin-top: 4px;
-}
-  
-/* Save button styling */
-.save-btn {
-    padding: 10px 16px;
-    border: none;
-    border-radius: 4px;
-    background-color: #23bd32;
-    color: #000000;
+    font-size: 0.85rem;
     font-weight: 600;
+    color: #ffffff;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #727272;
+    background-color: #ffffff;
+    color: #121212;
+    font-size: 0.95rem;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #b91d1d;
+}
+
+.form-group select:hover {
+    background-color: #1a1a1a;
+    border-color: #1DB954;
+    color: #ffffff;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition: background-color 0.3s ease;
 }
-  
+
+.form-group select:focus {
+    background-color: #1a1a1a;
+    border-color: #1DB954;
+    color: #ffffff;
+}
+
+/* Helper text */
+.info-text {
+    font-size: 0.75rem;
+    color: #b3b3b3;
+    margin-top: 4px;
+    margin-left: 130px;
+}
+
+/* Save button */
+.save-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 500px;
+    background-color: #1DB954;
+    color: #ffffff;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    letter-spacing: 1px;
+}
+
 .save-btn:hover {
-    background-color: #267036;
+    background-color: #1ed760;
+}
+
+.profile-dropdown button:hover {
+    background-color: #1DB954;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+input[type="date"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #f9f9f9;
+    font-size: 16px;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
 }
   
+input[type="date"]:focus {
+    border-color: #800000; /* TXST Maroon */
+    outline: none;
+    background-color: #fff;
+}
+
 /* Mobile view adjustments */
 @media (max-width: 600px) {
-    .profile-menu {
-        top: 25px; /* Increase spacing from the top */
-        right: 15px; /* Adjust if needed */
-    }
-
-    .intensity-container {
-        margin-bottom: 60px; /* Add space at the bottom */
+    .settings-container {
+        margin: 60px auto;
+        padding: 0 20px;
     }
 
     body {
-        padding-bottom: 40px; /* Creates breathing room for watermark */
+        padding-bottom: 40px;
     }
 }
