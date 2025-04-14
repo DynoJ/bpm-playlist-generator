@@ -1,1 +1,1 @@
-web: gunicorn playlist_gen:app
+web: gunicorn runserver:app
