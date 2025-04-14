@@ -23,11 +23,11 @@ REDIRECT_URI = os.getenv("SPOTIFY_REDIRECT_URI", "http://127.0.0.1:5000/spotify/
 def get_songs(intensity, song_count):
     size = song_count
     seeds = {
-        "rest": ["5UFtKaL5KBumqv4tpgdm0p", "7oOOI85fVQvVnK5ynNMdW7"],
-        "light": ["6u6zz0L8ibqw6wpXGcJeBj", "1f5cbQtDrykjarZVrShaDI"],
-        "moderate": ["2zEu6YR2jdj4oIaJit71ME", "6zSLy6mrBrMlzaIn9UDw6o"],
-        "high": ["71Ea3kcgqRafSYJmGXchko", "4CzhtKifG867Lu5DNQVBSA"],
-        "max": ["54MXF9I8s3DuiQo3g0gZ5k", ""]
+        "rest": ["3SKH53SPQbEnZR4cJPVaz2", "7BqBn9nzAq8spo5e7cZ0dJ", "7fBv7CLKzipRk6EC6TWHOB", "5N3hjp1WNayUPZrA8kJmJP", "2fXwCWkh6YG5zU1IyvQrbs"],
+        "light": ["6ztstiyZL6FXzh4aG46ZPD", "7tqhbajSfrz2F7E1Z75ASX", "6IPwKM3fUUzlElbvKw2sKl", "1CS7Sd1u5tWkstBhpssyjP", "4wCmqSrbyCgxEXROQE6vtV"],
+        "moderate": ["7KXjTSCq5nL1LoYtL7XAwS", "42VsgItocQwOQC3XWZ8JNA", "40riOy7x9W7GXjyGp4pjAv", "0RUGuh2uSNFJpGMSsD1F5C", "5sdQOyqq2IDhvmx2lHOpwd"],
+        "high": ["0WSa1sucoNRcEeULlZVQXj", "3hql0mbMMRqo3V3XfrTu73", "44NRdYQw7P0GWuiunRv3hr", "0gmbgwZ8iqyMPmXefof8Yf", "7EZC6E7UjZe63f1jRmkWxt"],
+        "max": ["1qGmxIGEuBEkj7bft72Kh0", "0FCY8j3JRrZ2ynRUdMK9pS", "08mG3Y1vljYA6bvDt4Wqkj", "2OMqSRS11ly56zg9u5za6c"]
     }
     fseeds = ",".join(seeds[intensity])
     query = f"size={size}&seeds={fseeds}"
@@ -35,8 +35,16 @@ def get_songs(intensity, song_count):
     headers = {'Accept': 'application/json'}
 
     params = {}
-    if intensity in ["rest", "light", "moderate", "high", "max"]:
+    if intensity == "rest":
+        params = {"danceability": 0, "energy": 0}
+    if intensity == "light":
+        params = {"danceability": .25, "energy": .25}
+    if intensity == "moderate":
         params = {"danceability": .5, "energy": .5}
+    if intensity == "high":
+        params = {"danceability": .75, "energy": .75}
+    if intensity == "max":
+        params = {"danceability": 1, "energy": 1}
     params = urlencode(params)
 
     req = url + query + '&' + params
