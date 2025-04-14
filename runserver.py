@@ -1,4 +1,3 @@
-from playlist_gen import create_app
+from playlist_gen import app
 
-app = create_app()
 app.run(debug=True)
