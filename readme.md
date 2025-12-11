@@ -39,7 +39,7 @@ The BPM Playlist Generator is a web application that allows users to generate Sp
 ## Setup and Installation
 1. **Clone the repository:**
    ```sh
-   git clone https://github.com/your-username/bpm-playlist-generator.git
+   git clone https://github.com/DynoJ/bpm-playlist-generator.git
    cd bpm-playlist-generator
    ```
 2. **Install dependencies:**
