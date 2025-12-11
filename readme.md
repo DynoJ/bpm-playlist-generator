@@ -3,6 +3,9 @@
 ## Overview
 The BPM Playlist Generator is a web application that allows users to generate Spotify playlists based on their preferred beats per minute (BPM) range. The application acts as a middleman between users and Spotify, linking their Spotify accounts and automatically saving generated playlists to their accounts.
 
+## Blog Post
+Read about the development process and technical implementation: [BPM Playlist Generator Development](https://jackbytes.tech/posts/OfeWWEBeVvjpWaZk2DKR)
+
 ## Features
 - **Spotify Account Linking**: Users can authenticate with their Spotify account through the web app.
 - **BPM-Based Playlist Generation**: Generate up to 50 songs per playlist based on a specified BPM range.
